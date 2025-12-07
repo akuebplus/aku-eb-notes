@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKU-EB Chapter Notes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --akueb-green: #006747;
+            --akueb-light-green: #4c9c7a;
+            --akueb-dark-green: #004d33;
+            --akueb-gold: #d4af37;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #343a40;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 16px;
+            --border-radius-sm: 12px;
+            
+            --card-bg: #ffffff;
+            --primary: #006747;
+            --accent: #d4af37;
+            --text: #212529;
+            --border: #e9ecef;
+            --bg: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fafbfc 0%, #f1f3f4 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            font-weight: 400;
+            padding: 20px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--akueb-green);
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--akueb-gold) 0%, #e6c260 100%);
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--akueb-gold) 0%, #e6c260 100%);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--akueb-gold);
+            color: var(--akueb-gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--akueb-gold);
+            color: var(--text-dark);
+        }
+
+        /* Filter Section Styles */
+        .notes-selection {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notes-selection::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+
+        .notes-selection-title {
+            color: #8e44ad;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notes-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 12px;
+            background: var(--white);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--akueb-green);
+            box-shadow: 0 0 0 3px rgba(0, 103, 71, 0.1);
+        }
+
+        input.filter-select {
+            padding: 12px 15px;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .results-count {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, rgba(0, 103, 71, 0.05) 0%, rgba(76, 156, 122, 0.05) 100%);
+            border-radius: 12px;
+            border-left: 4px solid var(--akueb-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        /* Display Options */
+        .notes-display-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .display-option-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .display-option-btn.active {
+            background: var(--akueb-green);
+            color: white;
+            border-color: var(--akueb-green);
+        }
+
+        .display-option-btn:hover {
+            background: var(--bg);
+            transform: translateY(-2px);
+        }
+
+        /* Chapter Cards Styles */
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .chapter-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .chapter-number {
+            background: linear-gradient(135deg, var(--akueb-green) 0%, var(--akueb-dark-green) 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .subject-badge {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #1976d2;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .chapter-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        
+        .chapter-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .chapter-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(0, 103, 71, 0.03) 0%, rgba(76, 156, 122, 0.03) 100%);
+            border-radius: 12px;
+            justify-content: space-around;
+        }
+        
+        .chapter-stats > div {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .chapter-stats > div > div:first-child {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--akueb-green);
+            margin-bottom: 4px;
+        }
+        
+        .chapter-stats > div > div:last-child {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .topics-section h5 {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .topic-tag {
+            background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+            display: inline-block;
+            margin: 0 5px 8px 0;
+            transition: var(--transition);
+        }
+        
+        .topic-tag:hover {
+            background: linear-gradient(135deg, var(--akueb-green) 0%, var(--akueb-light-green) 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .chapter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .chapter-actions .btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.95rem;
+            justify-content: center;
+        }
+
+        /* PDF Viewer Modal */
+        .pdf-viewer-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .pdf-viewer-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pdf-viewer-content {
+            background: var(--white);
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .pdf-viewer-modal.active .pdf-viewer-content {
+            transform: scale(1);
+        }
+
+        .pdf-viewer-header {
+            background: linear-gradient(135deg, var(--akueb-green) 0%, var(--akueb-dark-green) 100%);
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .pdf-viewer-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .pdf-viewer-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pdf-viewer-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(90deg);
+        }
+
+        .pdf-viewer-body {
+            flex: 1;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .pdf-container {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: #f8f9fa;
+            overflow: hidden;
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        /* Videos Modal */
+        .videos-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .videos-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .videos-content {
+            background: var(--white);
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .videos-modal.active .videos-content {
+            transform: scale(1);
+        }
+
+        .videos-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .videos-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .videos-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .videos-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(90deg);
+        }
+
+        .videos-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            background: #000;
+        }
+
+        .video-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .video-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Video View Layout */
+        .video-view-container {
+            display: none;
+        }
+
+        .video-view-container.active {
+            display: block;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .video-view-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .video-view-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .chapters-grid,
+            .videos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            
+            .notes-selection-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .chapter-card,
+            .video-view-card {
+                padding: 20px;
+            }
+            
+            .videos-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .chapters-grid,
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .notes-display-options {
+                flex-direction: column;
+            }
+            
+            .display-option-btn {
+                justify-content: center;
+            }
+            
+            .chapter-actions {
+                flex-direction: column;
+            }
+            
+            .chapter-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chapter-card,
+        .video-view-card {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .chapter-card:nth-child(1),
+        .video-view-card:nth-child(1) { animation-delay: 0.1s; }
+        .chapter-card:nth-child(2),
+        .video-view-card:nth-child(2) { animation-delay: 0.2s; }
+        .chapter-card:nth-child(3),
+        .video-view-card:nth-child(3) { animation-delay: 0.3s; }
+        .chapter-card:nth-child(4),
+        .video-view-card:nth-child(4) { animation-delay: 0.4s; }
+        .chapter-card:nth-child(5),
+        .video-view-card:nth-child(5) { animation-delay: 0.5s; }
+        .chapter-card:nth-child(6),
+        .video-view-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- PDF Viewer Modal -->
+    <div class="pdf-viewer-modal" id="pdf-viewer-modal">
+        <div class="pdf-viewer-content">
+            <div class="pdf-viewer-header">
+                <div class="pdf-viewer-title" id="pdf-viewer-title">Chapter Notes</div>
+                <button class="pdf-viewer-close" id="pdf-viewer-close">&times;</button>
+            </div>
+            <div class="pdf-viewer-body">
+                <div class="pdf-container">
+                    <iframe class="pdf-frame" id="pdf-frame" src=""></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Videos Modal -->
+    <div class="videos-modal" id="videos-modal">
+        <div class="videos-content">
+            <div class="videos-header">
+                <div class="videos-title" id="videos-title">Chapter Videos</div>
+                <button class="videos-close" id="videos-close">&times;</button>
+            </div>
+            <div class="videos-body" id="videos-body">
+                <!-- Videos will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="section-title">AKU-EB Chapter Notes</h1>
+        
+        <!-- Notes Selection Bar -->
+        <div class="notes-selection">
+            <h3 class="notes-selection-title">
+                <i class="fas fa-book-open"></i>
+                Select Your Notes
+            </h3>
+            <div class="notes-selection-grid">
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-graduation-cap"></i>
+                        Class
+                    </label>
+                    <select class="filter-select" id="notes-class-filter">
+                        <option value="all">All Classes</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-book"></i>
+                        Subject
+                    </label>
+                    <select class="filter-select" id="notes-subject-filter">
+                        <option value="all">All Subjects</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="biology">Biology</option>
+                        <option value="urdu">Urdu</option>
+                        <option value="islamiat">Islamiat</option>
+                        <option value="pakstudies">Pakistan Studies</option>
+                        <option value="computer">Computer Science</option>
+                    </select>
+                </div>
+                
+                <!-- Chapter Filter -->
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-list-ol"></i>
+                        Chapter
+                    </label>
+                    <select class="filter-select" id="notes-chapter-filter">
+                        <option value="all">All Chapters</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-search"></i>
+                        Search Notes
+                    </label>
+                    <input type="text" class="filter-select" id="notes-search" placeholder="Search notes by chapter or topic...">
+                </div>
+            </div>
+            
+            <!-- Display Options -->
+            <div class="notes-display-options">
+                <button class="display-option-btn active" data-display="chapters" id="chapters-view-btn">
+                    <i class="fas fa-th-large"></i>
+                    Chapter View
+                </button>
+                <button class="display-option-btn" data-display="videos" id="videos-view-btn">
+                    <i class="fas fa-play-circle"></i>
+                    Video View
+                </button>
+            </div>
+            
+            <div class="filter-actions">
+                <button class="btn btn-outline" id="reset-notes-filters">
+                    <i class="fas fa-redo"></i>
+                    Reset Filters
+                </button>
+            </div>
+            
+            <div class="results-count" id="notes-results-count">
+                <i class="fas fa-info-circle"></i>
+                Showing all available chapters
+            </div>
+        </div>
+
+        <!-- Chapters Grid (Default View) -->
+        <div class="chapters-grid active" id="chapters-container">
+            <!-- Chapter cards will be dynamically loaded here -->
+        </div>
+
+        <!-- Videos Grid (Video View) -->
+        <div class="video-view-container" id="videos-container">
+            <div class="videos-grid" id="videos-grid">
+                <!-- Video cards will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chapter Data with FIXED PDF URLs
+        const chapterDetails = {
+            urdu: {
+                "1. اردو ادب کی تاریخ": {
+                    description: "اردو ادب کے ارتقا، اہم ادبی ادوار اور نمایاں شخصیات کا مطالعہ۔",
+                    topics: ["قدیم ادب", "دکنی ادب", "دلی کا ادبی دور", "جدید ادب", "اردو شاعری"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "اردو ادب کا ارتقا", description: "اردو ادب کی تاریخی ترقی کا جائزہ", duration: "15:30" },
+                        { id: "dQw4w9WgXcQ", title: "میر تقی میر کی شاعری", description: "میر تقی میر کی شاعری کا تجزیہ", duration: "12:45" }
+                    ],
+                    notes: 22,
+                    exercises: 30,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                "2. نثر نگاری": {
+                    description: "اردو نثر کی مختلف اصناف، افسانہ، ناول اور انشائیہ نگاری۔",
+                    topics: ["افسانہ", "ناول", "انشائیہ", "سوانح", "سفر نامہ"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "اردو افسانہ نگاری", description: "اردو افسانے کی ترقی اور نمایاں افسانہ نگار", duration: "18:20" },
+                        { id: "dQw4w9WgXcQ", title: "ناول کی صنف", description: "اردو ناول نگاری کا ارتقا", duration: "14:15" }
+                    ],
+                    notes: 25,
+                    exercises: 35,
+                    class: "10",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                }
+            },
+            
+            islamiat: {
+                "1. قرآن مجید کا تعارف": {
+                    description: "قرآن مجید کی تعریف، نزول، جمع و تدوین اور اس کے بنیادی مضامین کا مطالعہ۔",
+                    topics: ["نزول قرآن", "جمع قرآن", "مضامین قرآن", "تفسیر", "قرآن کی خصوصیات"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "قرآن مجید کا تعارف", description: "قرآن پاک کی بنیادی معلومات", duration: "20:15" },
+                        { id: "dQw4w9WgXcQ", title: "قرآن کے مضامین", description: "قرآن مجید کے اہم مضامین اور تعلیمات", duration: "16:40" }
+                    ],
+                    notes: 28,
+                    exercises: 40,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                "2. سیرت النبی ﷺ": {
+                    description: "نبی کریم ﷺ کی سیرت طیبہ، زندگی کے مختلف پہلو اور اخلاقی تعلیمات۔",
+                    topics: ["مکی زندگی", "مدنی زندگی", "اخلاق محمدی", "معجزات", "حدیث کا تعارف"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "سیرت النبی ﷺ", description: "رسول اللہ ﷺ کی مکمل سیرت", duration: "25:30" },
+                        { id: "dQw4w9WgXcQ", title: "اخلاق محمدی", description: "نبی کریم ﷺ کے اخلاق و عادات", duration: "18:45" }
+                    ],
+                    notes: 30,
+                    exercises: 45,
+                    class: "10",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                }
+            },
+            
+            computer: {
+                "1. Basic Computer Information": {
+                    description: "Basic components of computer, their functions and structure of computer system.",
+                    topics: ["Hardware", "Software", "Input/Output Devices", "Memory", "Operating System"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "Introduction to Computer", description: "Basic information and components of computer", duration: "22:30" },
+                        { id: "dQw4w9WgXcQ", title: "Hardware and Software", description: "Difference between hardware and software", duration: "15:20" }
+                    ],
+                    notes: 38,
+                    exercises: 35,
+                    class: "9",
+                    pdfUrl: "https://introcs.cs.princeton.edu/java/lectures/keynote/1-1Elements.pdf"
+                },
+                "2. Algorithm and Computational Thinking": {
+                    description: "Introduction to algorithms, problem-solving approaches, and computational thinking concepts including decomposition, pattern recognition, and abstraction..",
+                    topics: ["Algorithm Definition & Characteristics", "Flowcharts & Symbols", "Input/Output Devices", "Computational Thinking Components", "Problem Solving Techniques"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "IntroProblem Solving Techniquesduction to Computer", description: "Basic information and components of computer", duration: "22:30" },
+                        { id: "dQw4w9WgXcQ", title: "Hardware and Software", description: "Difference between hardware and software", duration: "15:20" }
+                    ],
+                    notes: 29,
+                    exercises: 35,
+                    class: "9",
+                    pdfUrl: "cs notes/SSC1_CS_chp_5[1].pdf"
+                },
+                
+                "3. Programming Fundamentals": {
+                    description: "Introduction to Programming, and the web",
+                    topics: ["HTML", "Creating Lists", "Hyperlinks", "Creating Forms", "creating Tables","CSS","Javascript","more"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "IntroProblem Solving Techniquesduction to Computer", description: "Basic information and components of computer", duration: "22:30" },
+                        { id: "dQw4w9WgXcQ", title: "Hardware and Software", description: "Difference between hardware and software", duration: "15:20" }
+                    ],
+                    notes: 24,
+                    exercises: 35,
+                    class: "9",
+                    pdfUrl: "cs notes/SSC1 CS chp 2.pdf"
+                },
+                    "4. Data and Analysis": {
+                    description: "Data Science in daily life",
+                    topics: ["Scope of Data Science", "Data Types", "Data Collection", "Big Data", "Applications Of big Data"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "IntroProblem Solving Techniquesduction to Computer", description: "Basic information and components of computer", duration: "22:30" },
+                        { id: "dQw4w9WgXcQ", title: "Hardware and Software", description: "Difference between hardware and software", duration: "15:20" }
+                    ],
+                    notes: 19,
+                    exercises: 35,
+                    class: "9",
+                    pdfUrl: "cs notes/chp 4.pdf"
+                },
+                    "5. Applications of Computer Science": {
+                    description: "Real life applications of Computer Science.",
+                    topics: ["Applications OF AI", "Applications OF ML", "Applications OF Cloud Computing",],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "IntroProblem Solving Techniquesduction to Computer", description: "Basic information and components of computer", duration: "22:30" },
+                        { id: "dQw4w9WgXcQ", title: "Hardware and Software", description: "Difference between hardware and software", duration: "15:20" }
+                    ],
+                    notes: 38,
+                    exercises: 35,
+                    class: "9",
+                    pdfUrl:"https://drive.google.com/file/d/1p4Pnxt539G7WW8uZYPbynEgpf28uwnmI/preview"
+                },
+                    "6. Impacts of Computing": {
+                    description: "Introduction to impacts of computing,  computational thinking , ..",
+                    topics: ["Impact of Computing", "Computer Security", "Cyber Security",],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "IntroProblem Solving Techniquesduction to Computer", description: "Basic information and components of computer", duration: "22:30" },
+                        { id: "dQw4w9WgXcQ", title: "Hardware and Software", description: "Difference between hardware and software", duration: "15:20" }
+                    ],
+                    notes: 27,
+                    exercises: 35,
+                    class: "9",
+                    pdfUrl: "#"
+                },
+                 "7. Entrepreneurisp in the Digital Age": {
+                    description: "Introduction to Business ..",
+                    topics: ["Exoloring It", "The Digital Landscape",],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "IntroProblem Solving Techniquesduction to Computer", description: "Basic information and components of computer", duration: "22:30" },
+                        { id: "dQw4w9WgXcQ", title: "Hardware and Software", description: "Difference between hardware and software", duration: "15:20" }
+                    ],
+                    notes:10 ,
+                    exercises: 2,
+                    class: "9",
+                    pdfUrl: ""
+                },
+                    
+
+                "3. Basic Programming Principles": {
+                    description: "Basic programming concepts, algorithms, flow charts and C++ programming.",
+                    topics: ["Algorithms", "Flow Charts", "C++ Basics", "Loops", "Functions"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "Fundamentals of Programming", description: "Basic concepts of programming", duration: "28:45" },
+                        { id: "dQw4w9WgXcQ", title: "C++ Programming", description: "Introduction to C++ programming language", duration: "24:30" }
+                    ],
+                    notes: 32,
+                    exercises: 50,
+                    class: "10",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+            },
+            physics: {
+                "1. Physical Quantities and Measurement": {
+                    description: "Learn about fundamental and derived physical quantities and their measurement techniques.",
+                    topics: ["SI Units", "Measurement Tools", "Significant Figures", "Dimensional Analysis", "Errors"],
+                    videos: [
+                        { id: "ZyFzlsEajg8", title: "Physical Quantities", description: "Understanding physical quantities and units", duration: "15:20" },
+                        { id: "hTAzIBgwC4k", title: "Measurement Techniques", description: "Different methods of measurement in physics", duration: "18:45" },
+                        { id: "O4dGrP-QpVU", title: "SI Units System", description: "Complete guide to SI units system", duration: "12:30" }
+                    ],
+                    notes: 20,
+                    exercises: 30,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                "2. Kinematics": {
+                    description: "Study motion without considering its causes with numerical problems and graphs.",
+                    topics: ["Speed and Velocity", "Acceleration", "Equations of Motion", "Graphical Analysis", "Free Fall"],
+                    videos: [
+                        { id: "wZgIwvQ2Qx0", title: "Kinematics Introduction", description: "Basic concepts of motion and kinematics", duration: "22:15" },
+                        { id: "DHroZgM8K1c", title: "Equations of Motion", description: "Derivation and application of motion equations", duration: "25:40" },
+                        { id: "dQ7HsX8kTqg", title: "Graphical Analysis", description: "Analyzing motion through graphs", duration: "19:20" }
+                    ],
+                    notes: 25,
+                    exercises: 40,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                "3. Dynamics": {
+                    description: "Understand forces and their effects on motion with Newton's laws applications.",
+                    topics: ["Newton's Laws", "Force and Motion", "Momentum", "Impulse", "Friction"],
+                    videos: [
+                        { id: "kKKM8Y-u7ds", title: "Newton's Laws of Motion", description: "Detailed explanation of Newton's three laws", duration: "28:30" },
+                        { id: "2aH6hGQh54s", title: "Force and Acceleration", description: "Relationship between force and acceleration", duration: "16:45" },
+                        { id: "Fr5EMI8s6gc", title: "Momentum and Impulse", description: "Understanding momentum and impulse concepts", duration: "21:15" }
+                    ],
+                    notes: 28,
+                    exercises: 45,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                "4. Turning Effect of Forces": {
+                    description:"Turning effect of Forces",
+                    topics:["Forces on Bodies","Principle Of Moments","Center of Gravity","Equilibrium"],
+                       videos: [
+                        { id: "kKKM8Y-u7ds", title: "Newton's Laws of Motion", description: "Detailed explanation of Newton's three laws", duration: "28:30" },
+                        { id: "2aH6hGQh54s", title: "Force and Acceleration", description: "Relationship between force and acceleration", duration: "16:45" },
+                        { id: "Fr5EMI8s6gc", title: "Momentum and Impulse", description: "Understanding momentum and impulse concepts", duration: "21:15" }
+                    ],
+                    notes: 20,
+                    class: "9" ,
+                    pdfUrl: "#"
+
+                },
+                "5. Deformation of Solids": {
+                    description:"Introduction ",
+                    topics:["Hooks Law"," relation k=F/X","Applications of Hooks Law","Graphs"],
+                       videos: [
+                        { id: "kKKM8Y-u7ds", title: "Newton's Laws of Motion", description: "Detailed explanation of Newton's three laws", duration: "28:30" },
+                        { id: "2aH6hGQh54s", title: "Force and Acceleration", description: "Relationship between force and acceleration", duration: "16:45" },
+                        { id: "Fr5EMI8s6gc", title: "Momentum and Impulse", description: "Understanding momentum and impulse concepts", duration: "21:15" }
+                    ],
+                    notes: 20,
+                    class: "9" ,
+                    pdfUrl: "#"
+
+                },
+                      "6. Work,Eneergy and Power": {
+                    description:"Introduction ",
+                    topics:["Work"," Forms of Energy","Kinetic and Potential energy","Conversion of Energy","Effiviency","Power"],
+                       videos: [
+                        { id: "kKKM8Y-u7ds", title: "Newton's Laws of Motion", description: "Detailed explanation of Newton's three laws", duration: "28:30" },
+                        { id: "2aH6hGQh54s", title: "Force and Acceleration", description: "Relationship between force and acceleration", duration: "16:45" },
+                        { id: "Fr5EMI8s6gc", title: "Momentum and Impulse", description: "Understanding momentum and impulse concepts", duration: "21:15" }
+                    ],
+                    notes: 20,
+                    class: "9" ,
+                    pdfUrl: "#"
+
+                },
+                      "7. Pressure": {
+                    description:"Introduction ",
+                    topics:["Density"," Pressure","Atmospheric Pressure","Pressure in liquids"],
+                       videos: [
+                        { id: "kKKM8Y-u7ds", title: "Newton's Laws of Motion", description: "Detailed explanation of Newton's three laws", duration: "28:30" },
+                        { id: "2aH6hGQh54s", title: "Force and Acceleration", description: "Relationship between force and acceleration", duration: "16:45" },
+                        { id: "Fr5EMI8s6gc", title: "Momentum and Impulse", description: "Understanding momentum and impulse concepts", duration: "21:15" }
+                    ],
+                    notes: 20,
+                    class: "9" ,
+                    pdfUrl: "#"
+
+                },
+                      "8. Thermal Physics": {
+                    description:"Introduction ",
+                    topics:["Kinetic Molecular Theory"," Thermal Properties of Matter","Temperature Scale","Thermometer"],
+                       videos: [
+                        { id: "kKKM8Y-u7ds", title: "Newton's Laws of Motion", description: "Detailed explanation of Newton's three laws", duration: "28:30" },
+                        { id: "2aH6hGQh54s", title: "Force and Acceleration", description: "Relationship between force and acceleration", duration: "16:45" },
+                        { id: "Fr5EMI8s6gc", title: "Momentum and Impulse", description: "Understanding momentum and impulse concepts", duration: "21:15" }
+                    ],
+                    notes: 20,
+                    class: "9" ,
+                    pdfUrl: "#"
+
+                },
+                      "9. Transfer of Thermal Energy": {
+                    description:"Introduction ",
+                    topics:["Conduction"," Convection","Radiation","Effects of Heat Transfer"],
+                       videos: [
+                        { id: "kKKM8Y-u7ds", title: "Newton's Laws of Motion", description: "Detailed explanation of Newton's three laws", duration: "28:30" },
+                        { id: "2aH6hGQh54s", title: "Force and Acceleration", description: "Relationship between force and acceleration", duration: "16:45" },
+                        { id: "Fr5EMI8s6gc", title: "Momentum and Impulse", description: "Understanding momentum and impulse concepts", duration: "21:15" }
+                    ],
+                    notes: 20,
+                    class: "9" ,
+                    pdfUrl: "#"
+
+                },
+                      "10. Nature Of Science": {
+                    description:"Introduction ",
+                    topics:["Physics and Its Interaction"," Sub-Fields ","Scientific Method","Technology","Engineering","Science"],
+                       videos: [
+                        { id: "kKKM8Y-u7ds", title: "Newton's Laws of Motion", description: "Detailed explanation of Newton's three laws", duration: "28:30" },
+                        { id: "2aH6hGQh54s", title: "Force and Acceleration", description: "Relationship between force and acceleration", duration: "16:45" },
+                        { id: "Fr5EMI8s6gc", title: "Momentum and Impulse", description: "Understanding momentum and impulse concepts", duration: "21:15" }
+                    ],
+                    notes: 20,
+                    class: "9" ,
+                    pdfUrl: "#"
+
+                },
+            },
+            chemistry: {
+                "1. Fundamentals of Chemistry": {
+                    description: "Introduction to basic chemistry concepts and terminology with examples.",
+                    topics: ["Branches","Matter", "Elements and Compounds", "Mixtures", "Chemical Symbols", "States of Matter"],
+                    videos: [
+                        { id: "FSyAehMdpyI", title: "Chemistry Basics", description: "Introduction to basic chemistry concepts", duration: "14:20" },
+                        { id: "dQw4w9WgXcQ", title: "Elements and Compounds", description: "Difference between elements and compounds", duration: "11:45" },
+                        { id: "dQw4w9WgXcQ", title: "States of Matter", description: "Understanding different states of matter", duration: "13:30" }
+                    ],
+                    notes: 22,
+                    exercises: 30,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                 "2. Stoichiometry": {
+                    description: "Introduction.",
+                    topics: ["Avogadro's Number","Mole", "Formulae and Pecentage Composition", "Chemical reactions and Calculations", "Chemical Symbols", "States of Matter"],
+                    videos: [
+                        { id: "FSyAehMdpyI", title: "Chemistry Basics", description: "Introduction to basic chemistry concepts", duration: "14:20" },
+                        { id: "dQw4w9WgXcQ", title: "Elements and Compounds", description: "Difference between elements and compounds", duration: "11:45" },
+                        { id: "dQw4w9WgXcQ", title: "States of Matter", description: "Understanding different states of matter", duration: "13:30" }
+                    ],
+                    notes: 22,
+                    exercises: 30,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                 "3. Atomic Structure": {
+                    description: "Introduction .",
+                    topics: ["Features Of an Atom","Isotopes", "Models", "Shells and Sub-Shells", "Electronic Configuration",],
+                    videos: [
+                        { id: "FSyAehMdpyI", title: "Chemistry Basics", description: "Introduction to basic chemistry concepts", duration: "14:20" },
+                        { id: "dQw4w9WgXcQ", title: "Elements and Compounds", description: "Difference between elements and compounds", duration: "11:45" },
+                        { id: "dQw4w9WgXcQ", title: "States of Matter", description: "Understanding different states of matter", duration: "13:30" }
+                    ],
+                    notes: 22,
+                    exercises: 30,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                 "4. Periodic Table and Periodicity": {
+                    description: "Introduction.",
+                    topics: ["Periodic Table","Periodic Properties", "Properties of elements in Group", "Mixtures", "Chemical Symbols", "States of Matter"],
+                    videos: [
+                        { id: "FSyAehMdpyI", title: "Chemistry Basics", description: "Introduction to basic chemistry concepts", duration: "14:20" },
+                        { id: "dQw4w9WgXcQ", title: "Elements and Compounds", description: "Difference between elements and compounds", duration: "11:45" },
+                        { id: "dQw4w9WgXcQ", title: "States of Matter", description: "Understanding different states of matter", duration: "13:30" }
+                    ],
+                    notes: 22,
+                    exercises: 30,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                "5. Structure of Molecules": {
+                    description: "Understand atomic structure and subatomic particles with modern atomic models.",
+                    topics: ["Atomic Models", "Protons, Neutrons, Electrons", "Electronic Configuration", "Isotopes", "Radioactivity"],
+                    videos: [
+                        { id: "MdU44WeiLps", 
+                        title: "Ionic Bonding", description: "Ionic bonding cross and dot structure", duration: "19:45" },
+                        { id: "7IkYm7ZgiAw", 
+                        title: "Covalent Bonding", description: "Covalent bonding animations", duration: "05:56" },
+                        { id: "tRKkGRBndto", 
+                         title: "Metallic Bonding", description: "Metallic bonding made easy", duration: "03:58" },
+                         { id: "V1OXjdN9QoU",
+                          title: "Formation of Ions", description: "This GCSE Chemistry video explains ion formation, using the periodic table to demonstrate why some atoms readily form ions while others don't. It details electron gain and loss, illustrating the process with equations for various elements. Learn how group numbers predict ion stability ", duration: "03:55" },
+                  
+                  { id: "9YwdeEDrfPI", 
+                        title: "What are intermolecular forces?", description: "This FuseSchool chemistry video explains intermolecular forces, detailing three common types. It explores the differences between permanent dipole-dipole forces, hydrogen bonds, and van der Waals forces. The video uses clear animations to illustrate these attractive forces between molecules.", duration: "5:18" },
+                        ],
+                    notes: 26,
+                    exercises: 40,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                "6. States Of matter": {
+                    description: "Understand the states of matter .",
+                    topics: ["solid state", "liquid state, gas state, ", "Electronic Configuration", "Bonding", "Radioactivity"],
+                    videos: [
+                        { id: "bwGim-eceS8", title: "Arrangment of Particles", description: "Detailed animations", duration: "2:28" },
+                        { id: "#", title: "#", description: "#", duration: "16:20" },
+                        { id: "dQw4w9WgXcQ", title: "Electronic Configuration", description: "How electrons are arranged in atoms", duration: "14:15" }
+                    ],
+                    notes: 26,
+                    exercises: 40,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                 "7. Solutions": {
+                    description: "Introduction.",
+                    topics: ["Introduction to Solutions","Matter", "Types of Solutions accourding to Phase", "Solutions accourding to Concentration", "Factors Affecting Solubility", "Seperating Mixtures","Purification Techniques"],
+                    videos: [
+                        { id: "FSyAehMdpyI", title: "Chemistry Basics", description: "Introduction to basic chemistry concepts", duration: "14:20" },
+                        { id: "dQw4w9WgXcQ", title: "Elements and Compounds", description: "Difference between elements and compounds", duration: "11:45" },
+                        { id: "dQw4w9WgXcQ", title: "States of Matter", description: "Understanding different states of matter", duration: "13:30" }
+                    ],
+                    notes: 22,
+                    exercises: 30,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                 "8. Electrochemistry": {
+                    description: "Introduction.",
+                    topics: ["Redox Reactions","Oxidation States", "Rules for Oxidation State ", "Oxidising and Reducing Agents", "Electrochemical Cells"],
+                    videos: [
+                        { id: "FSyAehMdpyI", title: "Chemistry Basics", description: "Introduction to basic chemistry concepts", duration: "14:20" },
+                        { id: "dQw4w9WgXcQ", title: "Elements and Compounds", description: "Difference between elements and compounds", duration: "11:45" },
+                        { id: "dQw4w9WgXcQ", title: "States of Matter", description: "Understanding different states of matter", duration: "13:30" }
+                    ],
+                    notes: 22,
+                    exercises: 30,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+            },
+            biology: {
+                "1. Introduction to Biology": {
+                    description: "Basic concepts and branches of biology with biological organization.",
+                    topics: ["Branches of Biology", "Biological Method", "Scientific Method", "Importance of Biology", "Levels of Organization"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ", title: "What is Biology?", description: "Introduction to the study of life", duration: "12:30" },
+                        { id: "dQw4w9WgXcQ", title: "Branches of Biology", description: "Different fields within biology", duration: "15:45" },
+                        { id: "dQw4w9WgXcQ", title: "Scientific Method", description: "How biologists conduct research", duration: "10:20" }
+                    ],
+                    notes: 18,
+                    exercises: 25,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                },
+                "4. Cells and Tissues": {
+                    description: "Understand cell structure and tissue organization with diagrams.",
+                    topics: ["Cell Structure", "Cell Organelles", "Tissues", "Cell Division", "Microscopy"],
+                    videos: [
+                        { id: "dQw4w9WgXcQ",
+                        
+                        title: "Cell Structure", description: "Detailed structure of animal and plant cells", duration: "24:15" },
+                        { id: "dQw4w9WgXcQ",
+                        
+                        title: "Cell Organelles", description: "Functions of different cell organelles", duration: "18:40" },
+                        { id: "dQw4w9WgXcQ",
+                        
+                        title: "Types of Tissues", description: "Different tissue types in organisms", duration: "16:25" }
+                      ],
+                    notes: 28,
+                    exercises: 45,
+                    class: "9",
+                    pdfUrl: "https://drive.google.com/file/d/1r2Vymlsra9VAq5zIn1hmPY7g9i_cEsDu/preview"
+                }
+            },
+        };
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNotes();
+            setupModals();
+            
+            // DISABLE RIGHT CLICK
+            disableRightClick();
+            
+            // DISABLE KEYBOARD SHORTCUTS
+            disableKeyboardShortcuts();
+        });
+
+        // DISABLE RIGHT CLICK
+        function disableRightClick() {
+            // Block right-click on entire page
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Also block on iframes when they load
+            document.addEventListener('DOMContentLoaded', function() {
+                const iframes = document.querySelectorAll('iframe');
+                iframes.forEach(iframe => {
+                    iframe.addEventListener('load', function() {
+                        try {
+                            const iframeDoc = this.contentDocument || this.contentWindow.document;
+                            iframeDoc.addEventListener('contextmenu', function(e) {
+                                e.preventDefault();
+                                return false;
+                            });
+                        } catch(e) {
+                            // Cross-origin iframe, can't access
+                        }
+                    });
+                });
+            });
+        }
+
+        // DISABLE KEYBOARD SHORTCUTS
+        function disableKeyboardShortcuts() {
+            document.addEventListener('keydown', function(e) {
+                // Block Ctrl+S, Ctrl+P, etc.
+                if ((e.ctrlKey || e.metaKey) && 
+                    (e.key === 's' || e.key === 'p' || e.key === 'S' || e.key === 'P')) {
+                    e.preventDefault();
+                    return false;
+                }
+                
+                // Block F12
+                if (e.key === 'F12') {
+                    e.preventDefault();
+                    return false;
+                }
+                
+                // Block Print Screen
+                if (e.key === 'PrintScreen') {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+        }
+
+        // Setup modal functionality
+        function setupModals() {
+            // PDF Viewer Modal
+            const pdfViewerModal = document.getElementById('pdf-viewer-modal');
+            const pdfViewerClose = document.getElementById('pdf-viewer-close');
+            const pdfFrame = document.getElementById('pdf-frame');
+            
+            pdfViewerClose.addEventListener('click', () => {
+                pdfViewerModal.classList.remove('active');
+                pdfFrame.src = 'about:blank';
+                document.body.style.overflow = 'auto';
+            });
+            
+            pdfViewerModal.addEventListener('click', (e) => {
+                if (e.target === pdfViewerModal) {
+                    pdfViewerModal.classList.remove('active');
+                    pdfFrame.src = 'about:blank';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Videos Modal
+            const videosModal = document.getElementById('videos-modal');
+            const videosClose = document.getElementById('videos-close');
+            
+            videosClose.addEventListener('click', () => {
+                videosModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            videosModal.addEventListener('click', (e) => {
+                if (e.target === videosModal) {
+                    videosModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Open PDF in viewer - FIXED FUNCTION
+        function openPDF(pdfUrl, title) {
+            const pdfViewerModal = document.getElementById('pdf-viewer-modal');
+            const pdfViewerTitle = document.getElementById('pdf-viewer-title');
+            const pdfFrame = document.getElementById('pdf-frame');
+            
+            pdfViewerTitle.textContent = title;
+            
+            // SIMPLE URL - Just use the preview URL directly
+            pdfFrame.src = pdfUrl;
+            
+            pdfViewerModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Ensure 100% width
+            setTimeout(() => {
+                pdfFrame.style.width = '100%';
+                pdfFrame.style.height = '100%';
+            }, 100);
+        }
+
+        // Open chapter videos modal
+        function openChapterVideos(subject, chapter, videos) {
+            const videosModal = document.getElementById('videos-modal');
+            const videosTitle = document.getElementById('videos-title');
+            const videosBody = document.getElementById('videos-body');
+            
+            videosTitle.textContent = `${subject.charAt(0).toUpperCase() + subject.slice(1)} - ${chapter} Videos`;
+            videosBody.innerHTML = '';
+            
+            if (videos && videos.length > 0) {
+                videos.forEach(video => {
+                    const videoCard = document.createElement('div');
+                    videoCard.className = 'video-card';
+                    videoCard.innerHTML = `
+                        <div class="video-container">
+                            <iframe class="video-iframe" 
+                                src="https://www.youtube.com/embed/${video.id}" 
+                                title="${video.title}"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="video-info">
+                            <h4 class="video-title">${video.title}</h4>
+                            <p class="video-description">${video.description}</p>
+                            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                                <span style="font-size: 0.85rem; color: var(--text-light);">
+                                    <i class="fas fa-clock"></i> ${video.duration}
+                                </span>
+                                <span style="font-size: 0.85rem; color: var(--akueb-green); font-weight: 600;">
+                                    ${subject.charAt(0).toUpperCase() + subject.slice(1)}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                    videosBody.appendChild(videoCard);
+                });
+            } else {
+                videosBody.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                        <i class="fas fa-video-slash" style="font-size: 3rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--text-dark); margin-bottom: 10px;">No videos available</h3>
+                        <p style="color: var(--text-light);">Videos for this chapter will be added soon.</p>
+                    </div>
+                `;
+            }
+            
+            videosModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Initialize notes section
+        function initializeNotes() {
+            const notesClassFilter = document.getElementById('notes-class-filter');
+            const notesSubjectFilter = document.getElementById('notes-subject-filter');
+            const notesChapterFilter = document.getElementById('notes-chapter-filter');
+            const notesSearchInput = document.getElementById('notes-search');
+            const resetNotesBtn = document.getElementById('reset-notes-filters');
+            
+            // Display options buttons
+            const chaptersViewBtn = document.getElementById('chapters-view-btn');
+            const videosViewBtn = document.getElementById('videos-view-btn');
+            
+            // Containers
+            const chaptersContainer = document.getElementById('chapters-container');
+            const videosContainer = document.getElementById('videos-container');
+            
+            // Populate subject filter
+            const availableSubjects = Object.keys(chapterDetails);
+            notesSubjectFilter.innerHTML = '<option value="all">All Subjects</option>';
+            availableSubjects.forEach(subject => {
+                const option = document.createElement('option');
+                option.value = subject;
+                option.textContent = subject.charAt(0).toUpperCase() + subject.slice(1);
+                notesSubjectFilter.appendChild(option);
+            });
+            
+            // Initial display
+            populateChapterFilter();
+            displayChapters('all', 'all', 'all');
+            displayVideos('all', 'all', 'all');
+            
+            // Event listeners for filters
+            notesClassFilter.addEventListener('change', function() {
+                applyFilters();
+            });
+            
+            notesSubjectFilter.addEventListener('change', function() {
+                populateChapterFilter();
+                applyFilters();
+            });
+            
+            notesChapterFilter.addEventListener('change', function() {
+                applyFilters();
+            });
+            
+            notesSearchInput.addEventListener('input', function() {
+                applyFilters();
+            });
+            
+            resetNotesBtn.addEventListener('click', resetNotesFilters);
+            
+            // Display option buttons
+            chaptersViewBtn.addEventListener('click', function() {
+                chaptersViewBtn.classList.add('active');
+                videosViewBtn.classList.remove('active');
+                chaptersContainer.classList.add('active');
+                videosContainer.classList.remove('active');
+            });
+            
+            videosViewBtn.addEventListener('click', function() {
+                videosViewBtn.classList.add('active');
+                chaptersViewBtn.classList.remove('active');
+                videosContainer.classList.add('active');
+                chaptersContainer.classList.remove('active');
+            });
+        }
+
+        // Apply all filters
+        function applyFilters() {
+            const classLevel = document.getElementById('notes-class-filter').value;
+            const subject = document.getElementById('notes-subject-filter').value;
+            const chapter = document.getElementById('notes-chapter-filter').value;
+            const searchTerm = document.getElementById('notes-search').value.toLowerCase();
+            
+            displayChapters(classLevel, subject, chapter, searchTerm);
+            displayVideos(classLevel, subject, chapter, searchTerm);
+        }
+
+        // Populate Chapter Filter
+        function populateChapterFilter() {
+            const subjectFilter = document.getElementById('notes-subject-filter');
+            const chapterFilter = document.getElementById('notes-chapter-filter');
+            const selectedSubject = subjectFilter.value;
+            
+            chapterFilter.innerHTML = '<option value="all">All Chapters</option>';
+            
+            if (selectedSubject !== 'all' && chapterDetails[selectedSubject]) {
+                Object.keys(chapterDetails[selectedSubject]).forEach(chapter => {
+                    const option = document.createElement('option');
+                    option.value = chapter;
+                    option.textContent = chapter;
+                    chapterFilter.appendChild(option);
+                });
+            } else if (selectedSubject === 'all') {
+                Object.values(chapterDetails).forEach(subjectChapters => {
+                    Object.keys(subjectChapters).forEach(chapter => {
+                        if (!chapterFilter.querySelector(`option[value="${chapter}"]`)) {
+                            const option = document.createElement('option');
+                            option.value = chapter;
+                            option.textContent = chapter;
+                            chapterFilter.appendChild(option);
+                        }
+                    });
+                });
+            }
+        }
+
+        // Display Chapter Cards
+        function displayChapters(classLevel, subject, chapter, searchTerm = '') {
+            const chaptersGrid = document.getElementById('chapters-container');
+            let filteredChapters = [];
+            
+            if (subject === 'all') {
+                Object.entries(chapterDetails).forEach(([subjectName, chapters]) => {
+                    Object.entries(chapters).forEach(([chapterName, chapterData]) => {
+                        if (classLevel === 'all' || chapterData.class === classLevel) {
+                            filteredChapters.push({
+                                subject: subjectName,
+                                chapter: chapterName,
+                                ...chapterData
+                            });
+                        }
+                    });
+                });
+            } else if (chapterDetails[subject]) {
+                Object.entries(chapterDetails[subject]).forEach(([chapterName, chapterData]) => {
+                    if (classLevel === 'all' || chapterData.class === classLevel) {
+                        filteredChapters.push({
+                            subject: subject,
+                            chapter: chapterName,
+                            ...chapterData
+                        });
+                    }
+                });
+            }
+            
+            if (chapter !== 'all') {
+                filteredChapters = filteredChapters.filter(item => 
+                    item.chapter.toLowerCase().includes(chapter.toLowerCase())
+                );
+            }
+            
+            if (searchTerm) {
+                const searchLower = searchTerm.toLowerCase();
+                filteredChapters = filteredChapters.filter(item => 
+                    item.chapter.toLowerCase().includes(searchLower) ||
+                    item.description.toLowerCase().includes(searchLower) ||
+                    item.subject.toLowerCase().includes(searchLower) ||
+                    item.topics.some(topic => topic.toLowerCase().includes(searchLower))
+                );
+            }
+            
+            if (filteredChapters.length === 0) {
+                chaptersGrid.innerHTML = `
+                    <div class="no-results" style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-search" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--text-dark); margin-bottom: 10px;">No chapters found</h3>
+                        <p style="color: var(--text-light); max-width: 500px; margin: 0 auto;">
+                            Try adjusting your filters or select different criteria
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredChapters.sort((a, b) => {
+                const aNum = parseInt(a.chapter.match(/^\d+/)?.[0] || 0);
+                const bNum = parseInt(b.chapter.match(/^\d+/)?.[0] || 0);
+                return aNum - bNum;
+            });
+            
+            chaptersGrid.innerHTML = filteredChapters.map((item, index) => {
+                const chapterNumber = item.chapter.match(/^\d+/)?.[0] || (index + 1);
+                const subjectColors = {
+                    physics: { bg: '#f3e5f5', text: '#7b1fa2' },
+                    chemistry: { bg: '#e8f5e9', text: '#2e7d32' },
+                    biology: { bg: '#fff3e0', text: '#f57c00' },
+                    urdu: { bg: '#e8eaf6', text: '#3949ab' },
+                    islamiat: { bg: '#fce4ec', text: '#c2185b' },
+                    computer: { bg: '#e0f2f1', text: '#00796b' },
+                    pakstudies: { bg: '#fff8e1', text: '#ff8f00' },
+                    default: { bg: '#f5f5f5', text: '#616161' }
+                };
+                
+                const color = subjectColors[item.subject] || subjectColors.default;
+                
+                return `
+                    <div class="chapter-card">
+                        <div class="chapter-header">
+                            <div class="chapter-number">${chapterNumber}</div>
+                            <span class="subject-badge" style="background: ${color.bg}; color: ${color.text};">
+                                ${item.subject.charAt(0).toUpperCase() + item.subject.slice(1)} | Class ${item.class}
+                            </span>
+                        </div>
+                        
+                        <h3 class="chapter-title">${item.chapter}</h3>
+                        <p class="chapter-description">${item.description}</p>
+                        
+                        <div class="chapter-stats">
+                            <div>
+                                <div>${item.videos.length}</div>
+                                <div>Videos</div>
+                            </div>
+                            <div>
+                                <div>${item.notes}</div>
+                                <div>Pages</div>
+                            </div>
+                            <div>
+                                <div>${item.exercises}</div>
+                                <div>Exercises</div>
+                            </div>
+                        </div>
+                        
+                        <div class="topics-section">
+                            <h5>Topics Covered:</h5>
+                            ${item.topics.map(topic => `
+                                <span class="topic-tag">${topic}</span>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="chapter-actions">
+                            <button class="btn" onclick="openPDF('${item.pdfUrl}', '${item.subject} - ${item.chapter}')">
+                                <i class="fas fa-eye"></i>
+                                View Notes
+                            </button>
+                            <button class="btn btn-outline" onclick="openChapterVideos('${item.subject}', '${item.chapter}', ${JSON.stringify(item.videos).replace(/'/g, "\\'")})">
+                                <i class="fas fa-play"></i>
+                                Watch Videos
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            updateNotesResultsCount(filteredChapters.length, classLevel, subject, chapter);
+        }
+
+        // Display Video Cards
+        function displayVideos(classLevel, subject, chapter, searchTerm = '') {
+            const videosGrid = document.getElementById('videos-grid');
+            let allVideos = [];
+            
+            if (subject === 'all') {
+                Object.entries(chapterDetails).forEach(([subjectName, chapters]) => {
+                    Object.entries(chapters).forEach(([chapterName, chapterData]) => {
+                        if (classLevel === 'all' || chapterData.class === classLevel) {
+                            if (chapterData.videos && chapterData.videos.length > 0) {
+                                chapterData.videos.forEach(video => {
+                                    allVideos.push({
+                                        ...video,
+                                        subject: subjectName,
+                                        chapter: chapterName,
+                                        class: chapterData.class
+                                    });
+                                });
+                            }
+                        }
+                    });
+                });
+            } else if (chapterDetails[subject]) {
+                Object.entries(chapterDetails[subject]).forEach(([chapterName, chapterData]) => {
+                    if (classLevel === 'all' || chapterData.class === classLevel) {
+                        if (chapterData.videos && chapterData.videos.length > 0) {
+                            chapterData.videos.forEach(video => {
+                                allVideos.push({
+                                    ...video,
+                                    subject: subject,
+                                    chapter: chapterName,
+                                    class: chapterData.class
+                                });
+                            });
+                        }
+                    }
+                });
+            }
+            
+            if (chapter !== 'all') {
+                allVideos = allVideos.filter(video => 
+                    video.chapter.toLowerCase().includes(chapter.toLowerCase())
+                );
+            }
+            
+            if (searchTerm) {
+                const searchLower = searchTerm.toLowerCase();
+                allVideos = allVideos.filter(video => 
+                    video.title.toLowerCase().includes(searchLower) ||
+                    video.description.toLowerCase().includes(searchLower) ||
+                    video.subject.toLowerCase().includes(searchLower) ||
+                    video.chapter.toLowerCase().includes(searchLower)
+                );
+            }
+            
+            if (allVideos.length === 0) {
+                videosGrid.innerHTML = `
+                    <div class="no-results" style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-video-slash" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--text-dark); margin-bottom: 10px;">No videos found</h3>
+                        <p style="color: var(--text-light); max-width: 500px; margin: 0 auto;">
+                            Try adjusting your filters or select different criteria
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            allVideos = allVideos.sort(() => Math.random() - 0.5);
+            
+            videosGrid.innerHTML = allVideos.map((video, index) => {
+                const subjectColors = {
+                    mathematics: { bg: '#e3f2fd', text: '#1976d2' },
+                    physics: { bg: '#f3e5f5', text: '#7b1fa2' },
+                    chemistry: { bg: '#e8f5e9', text: '#2e7d32' },
+                    biology: { bg: '#fff3e0', text: '#f57c00' },
+                    english: { bg: '#e0f7fa', text: '#006064' },
+                    default: { bg: '#f5f5f5', text: '#616161' }
+                };
+                
+                const color = subjectColors[video.subject] || subjectColors.default;
+                
+                return `
+                    <div class="video-view-card">
+                        <div class="video-container">
+                            <iframe class="video-iframe" 
+                                src="https://www.youtube.com/embed/${video.id}" 
+                                title="${video.title}"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        
+                        <div style="margin-top: 15px;">
+                            <h4 class="chapter-title" style="font-size: 1.2rem; margin-bottom: 10px;">${video.title}</h4>
+                            <p class="chapter-description" style="font-size: 0.9rem; margin-bottom: 15px;">${video.description}</p>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <span class="subject-badge" style="background: ${color.bg}; color: ${color.text};">
+                                    ${video.subject.charAt(0).toUpperCase() + video.subject.slice(1)}
+                                </span>
+                                <span style="font-size: 0.85rem; color: var(--text-light);">
+                                    <i class="fas fa-clock"></i> ${video.duration}
+                                </span>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-light);">
+                                <span>
+                                    <i class="fas fa-book"></i> ${video.chapter}
+                                </span>
+                                <span>
+                                    <i class="fas fa-graduation-cap"></i> Class ${video.class}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Reset Notes Filters
+        function resetNotesFilters() {
+            document.getElementById('notes-class-filter').value = 'all';
+            document.getElementById('notes-subject-filter').value = 'all';
+            document.getElementById('notes-chapter-filter').value = 'all';
+            document.getElementById('notes-search').value = '';
+            
+            populateChapterFilter();
+            displayChapters('all', 'all', 'all');
+            displayVideos('all', 'all', 'all');
+            
+            document.getElementById('chapters-view-btn').click();
+        }
+
+        // Update Results Count
+        function updateNotesResultsCount(count, classLevel, subject, chapter) {
+            const resultsCount = document.getElementById('notes-results-count');
+            let message = `Showing ${count} chapter${count !== 1 ? 's' : ''}`;
+            
+            const filters = [];
+            if (classLevel !== 'all') filters.push(`Class ${classLevel}`);
+            if (subject !== 'all') filters.push(subject.charAt(0).toUpperCase() + subject.slice(1));
+            if (chapter !== 'all') {
+                filters.push(`Chapter ${chapter.match(/^\d+/)?.[0]}`);
+            }
+            
+            if (filters.length > 0) {
+                message += ` for ${filters.join(', ')}`;
+            }
+            
+            resultsCount.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+        }
+    </script>
+</body>
+</html>

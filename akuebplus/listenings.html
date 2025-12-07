@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKU-EB Plus - Listening Resources</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --akueb-green: #006747;
+            --akueb-light-green: #4c9c7a;
+            --akueb-dark-green: #004d33;
+            --akueb-gold: #d4af37;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #343a40;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 16px;
+            --border-radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fafbfc 0%, #f1f3f4 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--akueb-green);
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--akueb-gold) 0%, #e6c260 100%);
+            border-radius: 2px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .filter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, var(--akueb-green) 0%, var(--akueb-gold) 100%);
+        }
+
+        .filter-title {
+            color: var(--akueb-green);
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-select {
+            padding: 14px 18px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 14px;
+            background: var(--white);
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 16px;
+            font-weight: 500;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--akueb-green);
+            box-shadow: 0 0 0 4px rgba(0, 103, 71, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .results-count {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: 20px;
+            padding: 14px 22px;
+            background: linear-gradient(135deg, rgba(0, 103, 71, 0.05) 0%, rgba(76, 156, 122, 0.05) 100%);
+            border-radius: 14px;
+            border-left: 4px solid var(--akueb-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        /* Listening Resources Grid */
+        .listening-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .listening-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .listening-card:nth-child(1) { animation-delay: 0.1s; }
+        .listening-card:nth-child(2) { animation-delay: 0.2s; }
+        .listening-card:nth-child(3) { animation-delay: 0.3s; }
+        .listening-card:nth-child(4) { animation-delay: 0.4s; }
+        .listening-card:nth-child(5) { animation-delay: 0.5s; }
+        .listening-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .listening-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .listening-header {
+            background: linear-gradient(135deg, var(--akueb-green) 0%, var(--akueb-dark-green) 100%);
+            color: var(--white);
+            padding: 22px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .listening-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle fill="%23004d33" cx="20" cy="20" r="5"/><circle fill="%23004d33" cx="80" cy="80" r="8"/><circle fill="%23004d33" cx="60" cy="30" r="3"/></svg>');
+            opacity: 0.1;
+        }
+
+        .listening-body {
+            padding: 25px;
+        }
+
+        .listening-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--akueb-green);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .listening-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .listening-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .listening-features li {
+            margin-bottom: 8px;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .listening-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--akueb-green);
+            font-weight: bold;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--akueb-gold) 0%, #e6c260 100%);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--akueb-gold);
+            color: var(--akueb-gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--akueb-gold);
+            color: var(--text-dark);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 80px 50px;
+            color: var(--text-light);
+            grid-column: 1 / -1;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .no-results i {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            color: var(--medium-gray);
+            opacity: 0.5;
+        }
+
+        .no-results h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .no-results p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Custom Audio Player Styles - NO Download Button */
+        .custom-audio-player {
+            width: 100%;
+            margin: 20px 0;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .custom-audio-player audio {
+            display: none; /* Hide the default audio player */
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .play-pause-btn {
+            background: var(--akueb-green);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .play-pause-btn:hover {
+            background: var(--akueb-dark-green);
+            transform: scale(1.05);
+        }
+
+        .progress-container {
+            flex: 1;
+            height: 6px;
+            background: var(--medium-gray);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, var(--akueb-green) 0%, var(--akueb-light-green) 100%);
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.1s linear;
+        }
+
+        .time-display {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .volume-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1.2rem;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .volume-btn:hover {
+            background: var(--medium-gray);
+            color: var(--akueb-green);
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: var(--medium-gray);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--akueb-green);
+            cursor: pointer;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--akueb-green);
+            cursor: pointer;
+            border: none;
+        }
+
+        .player-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Hide default audio player completely */
+        audio {
+            display: none !important;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .listening-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .listening-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-actions {
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .player-controls {
+                flex-wrap: wrap;
+            }
+
+            .volume-controls {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 0 25px;
+            }
+
+            .time-display {
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Listening Resources Section -->
+    <section id="listening-resources" class="section">
+        <div class="container">
+            <h2 class="section-title">English & Urdu Listening Resources</h2>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <h3 class="filter-title">
+                    <i class="fas fa-filter"></i>
+                    Filter Listening Resources
+                </h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-language"></i>
+                            Language
+                        </label>
+                        <select class="filter-select" id="language-filter">
+                            <option value="all">All Languages</option>
+                            <option value="english">English</option>
+                            <option value="urdu">Urdu</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-graduation-cap"></i>
+                            Class
+                        </label>
+                        <select class="filter-select" id="class-filter">
+                            <option value="all">All Classes</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-calendar"></i>
+                            Year
+                        </label>
+                        <select class="filter-select" id="year-filter">
+                            <option value="all">All Years</option>
+                            <!-- Years will be populated by JavaScript -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-outline" id="reset-filters">
+                        <i class="fas fa-redo"></i>
+                        Reset Filters
+                    </button>
+                </div>
+                
+                <div class="results-count" id="results-count">
+                    <i class="fas fa-info-circle"></i>
+                    Showing all available listening resources
+                </div>
+            </div>
+
+            <!-- Listening Resources Grid -->
+            <div class="listening-grid" id="listening-grid">
+                <!-- Listening resources will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Listening Resources Data (2008-2025)
+        const allListeningResources = [
+            // English Listening Resources - Class 9
+            {
+                id: 1,
+                title: "English Listening 2025 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2025",
+                description: "Complete English listening comprehension audio with questions and answers",
+                audioUrl: "english-listening-9-2025.mp3",
+                transcriptUrl: "english-listening-9-2025-transcript.pdf",
+                duration: "15:30",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 2,
+                title: "English Listening 2024 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2024",
+                description: "English listening practice with various accents and speech patterns",
+                audioUrl: "english-listening-9-2024.mp3",
+                transcriptUrl: "english-listening-9-2024-transcript.pdf",
+                duration: "14:45",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 3,
+                title: "English Listening 2023 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2023",
+                description: "Comprehensive English listening test with multiple question types",
+                audioUrl: "english-listening-9-2023.mp3",
+                transcriptUrl: "english-listening-9-2023-transcript.pdf",
+                duration: "16:20",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 4,
+                title: "English Listening 2022 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2022",
+                description: "English listening comprehension with academic vocabulary",
+                audioUrl: "english-listening-9-2022.mp3",
+                transcriptUrl: "english-listening-9-2022-transcript.pdf",
+                duration: "15:10",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 5,
+                title: "English Listening 2021 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2021",
+                description: "English listening practice focusing on everyday conversations",
+                audioUrl: "english-listening-9-2021.mp3",
+                transcriptUrl: "english-listening-9-2021-transcript.pdf",
+                duration: "14:55",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 6,
+                title: "English Listening 2020 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2020",
+                description: "English listening test with various speech speeds and accents",
+                audioUrl: "english-listening-9-2020.mp3",
+                transcriptUrl: "english-listening-9-2020-transcript.pdf",
+                duration: "16:05",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 7,
+                title: "English Listening 2019 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2019",
+                description: "Comprehensive English listening assessment",
+                audioUrl: "english-listening-9-2019.mp3",
+                transcriptUrl: "english-listening-9-2019-transcript.pdf",
+                duration: "15:40",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 8,
+                title: "English Listening 2018 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2018",
+                description: "English listening practice with academic content",
+                audioUrl: "english-listening-9-2018.mp3",
+                transcriptUrl: "english-listening-9-2018-transcript.pdf",
+                duration: "14:30",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 9,
+                title: "English Listening 2017 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2017",
+                description: "English listening comprehension with various question formats",
+                audioUrl: "english-listening-9-2017.mp3",
+                transcriptUrl: "english-listening-9-2017-transcript.pdf",
+                duration: "15:15",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 10,
+                title: "English Listening 2016 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2016",
+                description: "English listening test focusing on comprehension skills",
+                audioUrl: "english-listening-9-2016.mp3",
+                transcriptUrl: "english-listening-9-2016-transcript.pdf",
+                duration: "16:25",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 11,
+                title: "English Listening 2015 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2015",
+                description: "English listening practice with different audio formats",
+                audioUrl: "https://files.akuebresources.com/2025/03/English-Compulsory-XI-Listening-Audio-2024.mp3?_gl=1*19yhc7g*_ga*NDA5OTg2NzU2LjE3NjE5NjY3OTY.*_ga_75XX474VLM*czE3NjQ2OTQ3NzYkbzMkZzAkdTE3NjQ2OTQ3NzYkajYwJGwwJGgw",
+                transcriptUrl: "english-listening-9-2015-transcript.pdf",
+                duration: "15:00",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 12,
+                title: "English Listening 2014 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2014",
+                description: "English listening comprehension with academic vocabulary",
+                audioUrl: "english-listening-9-2014.mp3",
+                transcriptUrl: "english-listening-9-2014-transcript.pdf",
+                duration: "14:40",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 13,
+                title: "English Listening 2013 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2013",
+                description: "English listening test with various speech patterns",
+                audioUrl: "english-listening-9-2013.mp3",
+                transcriptUrl: "english-listening-9-2013-transcript.pdf",
+                duration: "15:50",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 14,
+                title: "English Listening 2012 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2012",
+                description: "English listening practice focusing on comprehension",
+                audioUrl: "english-listening-9-2012.mp3",
+                transcriptUrl: "english-listening-9-2012-transcript.pdf",
+                duration: "16:10",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 15,
+                title: "English Listening 2011 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2011",
+                description: "English listening assessment with different accents",
+                audioUrl: "english-listening-9-2011.mp3",
+                transcriptUrl: "english-listening-9-2011-transcript.pdf",
+                duration: "15:25",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 16,
+                title: "English Listening 2010 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2010",
+                description: "English listening comprehension practice",
+                audioUrl: "english-listening-9-2010.mp3",
+                transcriptUrl: "english-listening-9-2010-transcript.pdf",
+                duration: "14:50",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 17,
+                title: "English Listening 2009 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2009",
+                description: "English listening test with various question types",
+                audioUrl: "english-listening-9-2009.mp3",
+                transcriptUrl: "english-listening-9-2009-transcript.pdf",
+                duration: "15:35",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 18,
+                title: "English Listening 2008 - Class 9",
+                language: "english",
+                class: "9",
+                year: "2008",
+                description: "English listening practice with academic content",
+                audioUrl: "english-listening-9-2008.mp3",
+                transcriptUrl: "english-listening-9-2008-transcript.pdf",
+                duration: "16:00",
+                difficulty: "Intermediate"
+            },
+
+            // English Listening Resources - Class 10
+            {
+                id: 19,
+                title: "English Listening 2025 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2025",
+                description: "Advanced English listening comprehension for Class 10",
+                audioUrl: "english-listening-10-2025.mp3",
+                transcriptUrl: "english-listening-10-2025-transcript.pdf",
+                duration: "18:30",
+                difficulty: "Advanced"
+            },
+            {
+                id: 20,
+                title: "English Listening 2024 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2024",
+                description: "Comprehensive English listening test for final preparation",
+                audioUrl: "english-listening-10-2024.mp3",
+                transcriptUrl: "english-listening-10-2024-transcript.pdf",
+                duration: "17:45",
+                difficulty: "Advanced"
+            },
+            {
+                id: 21,
+                title: "English Listening 2023 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2023",
+                description: "English listening practice with complex academic content",
+                audioUrl: "english-listening-10-2023.mp3",
+                transcriptUrl: "english-listening-10-2023-transcript.pdf",
+                duration: "19:20",
+                difficulty: "Advanced"
+            },
+            {
+                id: 22,
+                title: "English Listening 2022 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2022",
+                description: "Advanced English listening comprehension",
+                audioUrl: "english-listening-10-2022.mp3",
+                transcriptUrl: "english-listening-10-2022-transcript.pdf",
+                duration: "18:10",
+                difficulty: "Advanced"
+            },
+            {
+                id: 23,
+                title: "English Listening 2021 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2021",
+                description: "English listening test with various accents and speeds",
+                audioUrl: "english-listening-10-2021.mp3",
+                transcriptUrl: "english-listening-10-2021-transcript.pdf",
+                duration: "17:55",
+                difficulty: "Advanced"
+            },
+            {
+                id: 24,
+                title: "English Listening 2020 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2020",
+                description: "Comprehensive English listening assessment",
+                audioUrl: "english-listening-10-2020.mp3",
+                transcriptUrl: "english-listening-10-2020-transcript.pdf",
+                duration: "19:05",
+                difficulty: "Advanced"
+            },
+            {
+                id: 25,
+                title: "English Listening 2019 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2019",
+                description: "Advanced English listening practice",
+                audioUrl: "english-listening-10-2019.mp3",
+                transcriptUrl: "english-listening-10-2019-transcript.pdf",
+                duration: "18:40",
+                difficulty: "Advanced"
+            },
+            {
+                id: 26,
+                title: "English Listening 2018 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2018",
+                description: "English listening comprehension with academic vocabulary",
+                audioUrl: "english-listening-10-2018.mp3",
+                transcriptUrl: "english-listening-10-2018-transcript.pdf",
+                duration: "17:30",
+                difficulty: "Advanced"
+            },
+            {
+                id: 27,
+                title: "English Listening 2017 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2017",
+                description: "English listening test with complex question formats",
+                audioUrl: "english-listening-10-2017.mp3",
+                transcriptUrl: "english-listening-10-2017-transcript.pdf",
+                duration: "18:15",
+                difficulty: "Advanced"
+            },
+            {
+                id: 28,
+                title: "English Listening 2016 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2016",
+                description: "Advanced English listening comprehension",
+                audioUrl: "english-listening-10-2016.mp3",
+                transcriptUrl: "english-listening-10-2016-transcript.pdf",
+                duration: "19:25",
+                difficulty: "Advanced"
+            },
+            {
+                id: 29,
+                title: "English Listening 2015 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2015",
+                description: "English listening practice with different audio formats",
+                audioUrl: "english-listening-10-2015.mp3",
+                transcriptUrl: "english-listening-10-2015-transcript.pdf",
+                duration: "18:00",
+                difficulty: "Advanced"
+            },
+            {
+                id: 30,
+                title: "English Listening 2014 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2014",
+                description: "English listening comprehension with academic content",
+                audioUrl: "english-listening-10-2014.mp3",
+                transcriptUrl: "english-listening-10-2014-transcript.pdf",
+                duration: "17:40",
+                difficulty: "Advanced"
+            },
+            {
+                id: 31,
+                title: "English Listening 2013 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2013",
+                description: "English listening test with various speech patterns",
+                audioUrl: "english-listening-10-2013.mp3",
+                transcriptUrl: "english-listening-10-2013-transcript.pdf",
+                duration: "18:50",
+                difficulty: "Advanced"
+            },
+            {
+                id: 32,
+                title: "English Listening 2012 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2012",
+                description: "English listening practice focusing on comprehension",
+                audioUrl: "english-listening-10-2012.mp3",
+                transcriptUrl: "english-listening-10-2012-transcript.pdf",
+                duration: "19:10",
+                difficulty: "Advanced"
+            },
+            {
+                id: 33,
+                title: "English Listening 2011 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2011",
+                description: "English listening assessment with different accents",
+                audioUrl: "english-listening-10-2011.mp3",
+                transcriptUrl: "english-listening-10-2011-transcript.pdf",
+                duration: "18:25",
+                difficulty: "Advanced"
+            },
+            {
+                id: 34,
+                title: "English Listening 2010 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2010",
+                description: "English listening comprehension practice",
+                audioUrl: "english-listening-10-2010.mp3",
+                transcriptUrl: "english-listening-10-2010-transcript.pdf",
+                duration: "17:50",
+                difficulty: "Advanced"
+            },
+            {
+                id: 35,
+                title: "English Listening 2009 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2009",
+                description: "English listening test with various question types",
+                audioUrl: "english-listening-10-2009.mp3",
+                transcriptUrl: "english-listening-10-2009-transcript.pdf",
+                duration: "18:35",
+                difficulty: "Advanced"
+            },
+            {
+                id: 36,
+                title: "English Listening 2008 - Class 10",
+                language: "english",
+                class: "10",
+                year: "2008",
+                description: "English listening practice with academic content",
+                audioUrl: "english-listening-10-2008.mp3",
+                transcriptUrl: "english-listening-10-2008-transcript.pdf",
+                duration: "19:00",
+                difficulty: "Advanced"
+            },
+
+            // Urdu Listening Resources - Class 9
+            {
+                id: 37,
+                title: "Urdu Listening 2025 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2025",
+                description: "Complete Urdu listening comprehension audio with questions and answers",
+                audioUrl: "urdu-listening-9-2025.mp3",
+                transcriptUrl: "urdu-listening-9-2025-transcript.pdf",
+                duration: "14:30",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 38,
+                title: "Urdu Listening 2024 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2024",
+                description: "Urdu listening practice with various speech patterns",
+                audioUrl: "urdu-listening-9-2024.mp3",
+                transcriptUrl: "urdu-listening-9-2024-transcript.pdf",
+                duration: "13:45",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 39,
+                title: "Urdu Listening 2023 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2023",
+                description: "Comprehensive Urdu listening test with multiple question types",
+                audioUrl: "urdu-listening-9-2023.mp3",
+                transcriptUrl: "urdu-listening-9-2023-transcript.pdf",
+                duration: "15:20",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 40,
+                title: "Urdu Listening 2022 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2022",
+                description: "Urdu listening comprehension with academic vocabulary",
+                audioUrl: "urdu-listening-9-2022.mp3",
+                transcriptUrl: "urdu-listening-9-2022-transcript.pdf",
+                duration: "14:10",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 41,
+                title: "Urdu Listening 2021 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2021",
+                description: "Urdu listening practice focusing on everyday conversations",
+                audioUrl: "urdu-listening-9-2021.mp3",
+                transcriptUrl: "urdu-listening-9-2021-transcript.pdf",
+                duration: "13:55",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 42,
+                title: "Urdu Listening 2020 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2020",
+                description: "Urdu listening test with various speech speeds",
+                audioUrl: "urdu-listening-9-2020.mp3",
+                transcriptUrl: "urdu-listening-9-2020-transcript.pdf",
+                duration: "15:05",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 43,
+                title: "Urdu Listening 2019 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2019",
+                description: "Comprehensive Urdu listening assessment",
+                audioUrl: "urdu-listening-9-2019.mp3",
+                transcriptUrl: "urdu-listening-9-2019-transcript.pdf",
+                duration: "14:40",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 44,
+                title: "Urdu Listening 2018 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2018",
+                description: "Urdu listening practice with academic content",
+                audioUrl: "urdu-listening-9-2018.mp3",
+                transcriptUrl: "urdu-listening-9-2018-transcript.pdf",
+                duration: "13:30",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 45,
+                title: "Urdu Listening 2017 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2017",
+                description: "Urdu listening comprehension with various question formats",
+                audioUrl: "urdu-listening-9-2017.mp3",
+                transcriptUrl: "urdu-listening-9-2017-transcript.pdf",
+                duration: "14:15",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 46,
+                title: "Urdu Listening 2016 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2016",
+                description: "Urdu listening test focusing on comprehension skills",
+                audioUrl: "urdu-listening-9-2016.mp3",
+                transcriptUrl: "urdu-listening-9-2016-transcript.pdf",
+                duration: "15:25",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 47,
+                title: "Urdu Listening 2015 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2015",
+                description: "Urdu listening practice with different audio formats",
+                audioUrl: "urdu-listening-9-2015.mp3",
+                transcriptUrl: "urdu-listening-9-2015-transcript.pdf",
+                duration: "14:00",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 48,
+                title: "Urdu Listening 2014 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2014",
+                description: "Urdu listening comprehension with academic vocabulary",
+                audioUrl: "urdu-listening-9-2014.mp3",
+                transcriptUrl: "urdu-listening-9-2014-transcript.pdf",
+                duration: "13:40",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 49,
+                title: "Urdu Listening 2013 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2013",
+                description: "Urdu listening test with various speech patterns",
+                audioUrl: "urdu-listening-9-2013.mp3",
+                transcriptUrl: "urdu-listening-9-2013-transcript.pdf",
+                duration: "14:50",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 50,
+                title: "Urdu Listening 2012 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2012",
+                description: "Urdu listening practice focusing on comprehension",
+                audioUrl: "urdu-listening-9-2012.mp3",
+                transcriptUrl: "urdu-listening-9-2012-transcript.pdf",
+                duration: "15:10",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 51,
+                title: "Urdu Listening 2011 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2011",
+                description: "Urdu listening assessment with different accents",
+                audioUrl: "urdu-listening-9-2011.mp3",
+                transcriptUrl: "urdu-listening-9-2011-transcript.pdf",
+                duration: "14:25",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 52,
+                title: "Urdu Listening 2010 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2010",
+                description: "Urdu listening comprehension practice",
+                audioUrl: "urdu-listening-9-2010.mp3",
+                transcriptUrl: "urdu-listening-9-2010-transcript.pdf",
+                duration: "13:50",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 53,
+                title: "Urdu Listening 2009 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2009",
+                description: "Urdu listening test with various question types",
+                audioUrl: "urdu-listening-9-2009.mp3",
+                transcriptUrl: "urdu-listening-9-2009-transcript.pdf",
+                duration: "14:35",
+                difficulty: "Intermediate"
+            },
+            {
+                id: 54,
+                title: "Urdu Listening 2008 - Class 9",
+                language: "urdu",
+                class: "9",
+                year: "2008",
+                description: "Urdu listening practice with academic content",
+                audioUrl: "urdu-listening-9-2008.mp3",
+                transcriptUrl: "urdu-listening-9-2008-transcript.pdf",
+                duration: "15:00",
+                difficulty: "Intermediate"
+            },
+
+            // Urdu Listening Resources - Class 10
+            {
+                id: 55,
+                title: "Urdu Listening 2025 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2025",
+                description: "Advanced Urdu listening comprehension for Class 10",
+                audioUrl: "urdu-listening-10-2025.mp3",
+                transcriptUrl: "urdu-listening-10-2025-transcript.pdf",
+                duration: "17:30",
+                difficulty: "Advanced"
+            },
+            {
+                id: 56,
+                title: "Urdu Listening 2024 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2024",
+                description: "Comprehensive Urdu listening test for final preparation",
+                audioUrl: "urdu-listening-10-2024.mp3",
+                transcriptUrl: "urdu-listening-10-2024-transcript.pdf",
+                duration: "16:45",
+                difficulty: "Advanced"
+            },
+            {
+                id: 57,
+                title: "Urdu Listening 2023 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2023",
+                description: "Urdu listening practice with complex academic content",
+                audioUrl: "urdu-listening-10-2023.mp3",
+                transcriptUrl: "urdu-listening-10-2023-transcript.pdf",
+                duration: "18:20",
+                difficulty: "Advanced"
+            },
+            {
+                id: 58,
+                title: "Urdu Listening 2022 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2022",
+                description: "Advanced Urdu listening comprehension",
+                audioUrl: "urdu-listening-10-2022.mp3",
+                transcriptUrl: "urdu-listening-10-2022-transcript.pdf",
+                duration: "17:10",
+                difficulty: "Advanced"
+            },
+            {
+                id: 59,
+                title: "Urdu Listening 2021 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2021",
+                description: "Urdu listening test with various speech speeds",
+                audioUrl: "urdu-listening-10-2021.mp3",
+                transcriptUrl: "urdu-listening-10-2021-transcript.pdf",
+                duration: "16:55",
+                difficulty: "Advanced"
+            },
+            {
+                id: 60,
+                title: "Urdu Listening 2020 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2020",
+                description: "Comprehensive Urdu listening assessment",
+                audioUrl: "urdu-listening-10-2020.mp3",
+                transcriptUrl: "urdu-listening-10-2020-transcript.pdf",
+                duration: "18:05",
+                difficulty: "Advanced"
+            },
+            {
+                id: 61,
+                title: "Urdu Listening 2019 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2019",
+                description: "Advanced Urdu listening practice",
+                audioUrl: "urdu-listening-10-2019.mp3",
+                transcriptUrl: "urdu-listening-10-2019-transcript.pdf",
+                duration: "17:40",
+                difficulty: "Advanced"
+            },
+            {
+                id: 62,
+                title: "Urdu Listening 2018 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2018",
+                description: "Urdu listening comprehension with academic vocabulary",
+                audioUrl: "urdu-listening-10-2018.mp3",
+                transcriptUrl: "urdu-listening-10-2018-transcript.pdf",
+                duration: "16:30",
+                difficulty: "Advanced"
+            },
+            {
+                id: 63,
+                title: "Urdu Listening 2017 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2017",
+                description: "Urdu listening test with complex question formats",
+                audioUrl: "urdu-listening-10-2017.mp3",
+                transcriptUrl: "urdu-listening-10-2017-transcript.pdf",
+                duration: "17:15",
+                difficulty: "Advanced"
+            },
+            {
+                id: 64,
+                title: "Urdu Listening 2016 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2016",
+                description: "Advanced Urdu listening comprehension",
+                audioUrl: "urdu-listening-10-2016.mp3",
+                transcriptUrl: "urdu-listening-10-2016-transcript.pdf",
+                duration: "18:25",
+                difficulty: "Advanced"
+            },
+            {
+                id: 65,
+                title: "Urdu Listening 2015 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2015",
+                description: "Urdu listening practice with different audio formats",
+                audioUrl: "urdu-listening-10-2015.mp3",
+                transcriptUrl: "urdu-listening-10-2015-transcript.pdf",
+                duration: "17:00",
+                difficulty: "Advanced"
+            },
+            {
+                id: 66,
+                title: "Urdu Listening 2014 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2014",
+                description: "Urdu listening comprehension with academic content",
+                audioUrl: "urdu-listening-10-2014.mp3",
+                transcriptUrl: "urdu-listening-10-2014-transcript.pdf",
+                duration: "16:40",
+                difficulty: "Advanced"
+            },
+            {
+                id: 67,
+                title: "Urdu Listening 2013 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2013",
+                description: "Urdu listening test with various speech patterns",
+                audioUrl: "urdu-listening-10-2013.mp3",
+                transcriptUrl: "urdu-listening-10-2013-transcript.pdf",
+                duration: "17:50",
+                difficulty: "Advanced"
+            },
+            {
+                id: 68,
+                title: "Urdu Listening 2012 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2012",
+                description: "Urdu listening practice focusing on comprehension",
+                audioUrl: "urdu-listening-10-2012.mp3",
+                transcriptUrl: "urdu-listening-10-2012-transcript.pdf",
+                duration: "18:10",
+                difficulty: "Advanced"
+            },
+            {
+                id: 69,
+                title: "Urdu Listening 2011 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2011",
+                description: "Urdu listening assessment with different accents",
+                audioUrl: "urdu-listening-10-2011.mp3",
+                transcriptUrl: "urdu-listening-10-2011-transcript.pdf",
+                duration: "17:25",
+                difficulty: "Advanced"
+            },
+            {
+                id: 70,
+                title: "Urdu Listening 2010 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2010",
+                description: "Urdu listening comprehension practice",
+                audioUrl: "urdu-listening-10-2010.mp3",
+                transcriptUrl: "urdu-listening-10-2010-transcript.pdf",
+                duration: "16:50",
+                difficulty: "Advanced"
+            },
+            {
+                id: 71,
+                title: "Urdu Listening 2009 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2009",
+                description: "Urdu listening test with various question types",
+                audioUrl: "urdu-listening-10-2009.mp3",
+                transcriptUrl: "urdu-listening-10-2009-transcript.pdf",
+                duration: "17:35",
+                difficulty: "Advanced"
+            },
+            {
+                id: 72,
+                title: "Urdu Listening 2008 - Class 10",
+                language: "urdu",
+                class: "10",
+                year: "2008",
+                description: "Urdu listening practice with academic content",
+                audioUrl: "urdu-listening-10-2008.mp3",
+                transcriptUrl: "urdu-listening-10-2008-transcript.pdf",
+                duration: "18:00",
+                difficulty: "Advanced"
+            }
+        ];
+
+        // Initialize filters and display resources
+        function initializeFilters() {
+            const languageFilter = document.getElementById('language-filter');
+            const classFilter = document.getElementById('class-filter');
+            const yearFilter = document.getElementById('year-filter');
+            const resetBtn = document.getElementById('reset-filters');
+
+            // Populate years (2008-2025)
+            for (let year = 2025; year >= 2008; year--) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearFilter.appendChild(option);
+            }
+
+            // Display all resources initially
+            displayListeningResources(allListeningResources);
+
+            // Apply filters automatically when selection changes
+            languageFilter.addEventListener('change', applyFilters);
+            classFilter.addEventListener('change', applyFilters);
+            yearFilter.addEventListener('change', applyFilters);
+
+            // Reset filters
+            resetBtn.addEventListener('click', resetFilters);
+        }
+
+        // Apply filters for listening resources
+        function applyFilters() {
+            const language = document.getElementById('language-filter').value;
+            const classLevel = document.getElementById('class-filter').value;
+            const year = document.getElementById('year-filter').value;
+
+            let filteredResources = allListeningResources;
+
+            if (language !== 'all') {
+                filteredResources = filteredResources.filter(resource => resource.language === language);
+            }
+
+            if (classLevel !== 'all') {
+                filteredResources = filteredResources.filter(resource => resource.class === classLevel);
+            }
+
+            if (year !== 'all') {
+                filteredResources = filteredResources.filter(resource => resource.year === year);
+            }
+
+            displayListeningResources(filteredResources);
+            updateResultsCount(filteredResources.length, language, classLevel, year);
+        }
+
+        // Update results count
+        function updateResultsCount(count, language, classLevel, year) {
+            const resultsCount = document.getElementById('results-count');
+            let message = `Showing ${count} listening resource${count !== 1 ? 's' : ''}`;
+            
+            const filters = [];
+            if (language !== 'all') filters.push(language.charAt(0).toUpperCase() + language.slice(1));
+            if (classLevel !== 'all') filters.push(`Class ${classLevel}`);
+            if (year !== 'all') filters.push(year);
+            
+            if (filters.length > 0) {
+                message += ` for ${filters.join(', ')}`;
+            } else {
+                message += ` from ${allListeningResources.length} total resources`;
+            }
+            
+            resultsCount.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('language-filter').value = 'all';
+            document.getElementById('class-filter').value = 'all';
+            document.getElementById('year-filter').value = 'all';
+            displayListeningResources(allListeningResources);
+            updateResultsCount(allListeningResources.length, 'all', 'all', 'all');
+        }
+
+        // Display listening resources in grid with custom audio players
+        function displayListeningResources(resources) {
+            const listeningGrid = document.getElementById('listening-grid');
+            
+            if (resources.length === 0) {
+                listeningGrid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No listening resources found</h3>
+                        <p>Try adjusting your filters or check back later for more resources</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listeningGrid.innerHTML = resources.map(resource => `
+                <div class="listening-card">
+                    <div class="listening-header">
+                        <h3>${resource.title}</h3>
+                    </div>
+                    <div class="listening-body">
+                        <h4 class="listening-title">${resource.title}</h4>
+                        <p class="listening-description">${resource.description}</p>
+                        
+                        <!-- Custom Audio Player - NO Download Button -->
+                        <div class="custom-audio-player" id="player-${resource.id}">
+                            <audio id="audio-${resource.id}">
+                                <source src="${resource.audioUrl}" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                            
+                            <div class="player-controls">
+                                <button class="play-pause-btn" id="play-pause-${resource.id}">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                
+                                <div class="progress-container" id="progress-container-${resource.id}">
+                                    <div class="progress-bar" id="progress-bar-${resource.id}"></div>
+                                </div>
+                                
+                                <div class="time-display" id="time-display-${resource.id}">
+                                    <span id="current-time-${resource.id}">0:00</span> / 
+                                    <span id="duration-${resource.id}">0:00</span>
+                                </div>
+                                
+                                <div class="volume-controls">
+                                    <button class="volume-btn" id="volume-btn-${resource.id}">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                    <input type="range" class="volume-slider" id="volume-slider-${resource.id}" 
+                                           min="0" max="1" step="0.1" value="1">
+                                </div>
+                            </div>
+                            
+                            <div class="player-info">
+                                <span><i class="fas fa-clock"></i> Duration: ${resource.duration}</span>
+                                <span><i class="fas fa-signal"></i> ${resource.difficulty}</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="listening-features">
+                            <li>Language: ${resource.language.charAt(0).toUpperCase() + resource.language.slice(1)}</li>
+                            <li>Class: ${resource.class}</li>
+                            <li>Year: ${resource.year}</li>
+                            <li>Duration: ${resource.duration}</li>
+                            <li>Difficulty: ${resource.difficulty}</li>
+                        </ul>
+                        <div class="resource-meta">
+                            <span><i class="fas fa-headphones"></i> Listening Resource</span>
+                            <button class="btn view-transcript" data-transcript="${resource.transcriptUrl}">
+                                <i class="fas fa-file-pdf"></i>
+                                Transcript
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Initialize custom audio players
+            resources.forEach(resource => {
+                initializeCustomAudioPlayer(resource.id);
+            });
+
+            // Add event listeners to transcript buttons
+            document.querySelectorAll('.view-transcript').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const transcriptUrl = this.getAttribute('data-transcript');
+                    openTranscript(transcriptUrl);
+                });
+            });
+        }
+
+        // Initialize custom audio player
+        function initializeCustomAudioPlayer(playerId) {
+            const audio = document.getElementById(`audio-${playerId}`);
+            const playPauseBtn = document.getElementById(`play-pause-${playerId}`);
+            const progressBar = document.getElementById(`progress-bar-${playerId}`);
+            const progressContainer = document.getElementById(`progress-container-${playerId}`);
+            const currentTimeEl = document.getElementById(`current-time-${playerId}`);
+            const durationEl = document.getElementById(`duration-${playerId}`);
+            const volumeBtn = document.getElementById(`volume-btn-${playerId}`);
+            const volumeSlider = document.getElementById(`volume-slider-${playerId}`);
+
+            // Format time
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+
+            // Update progress bar
+            function updateProgress() {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = `${percent}%`;
+                currentTimeEl.textContent = formatTime(audio.currentTime);
+            }
+
+            // Set progress on click
+            function setProgress(e) {
+                const width = this.clientWidth;
+                const clickX = e.offsetX;
+                const duration = audio.duration;
+                audio.currentTime = (clickX / width) * duration;
+            }
+
+            // Toggle play/pause
+            function togglePlayPause() {
+                if (audio.paused) {
+                    audio.play();
+                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    audio.pause();
+                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            }
+
+            // Update volume
+            function updateVolume() {
+                audio.volume = volumeSlider.value;
+                if (audio.volume > 0) {
+                    volumeBtn.innerHTML = audio.volume > 0.5 ? 
+                        '<i class="fas fa-volume-up"></i>' : 
+                        '<i class="fas fa-volume-down"></i>';
+                } else {
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                }
+            }
+
+            // Toggle mute
+            function toggleMute() {
+                if (audio.volume > 0) {
+                    audio.volume = 0;
+                    volumeSlider.value = 0;
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    audio.volume = 1;
+                    volumeSlider.value = 1;
+                    volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            }
+
+            // Event listeners
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            
+            audio.addEventListener('timeupdate', updateProgress);
+            audio.addEventListener('loadedmetadata', () => {
+                durationEl.textContent = formatTime(audio.duration);
+            });
+            audio.addEventListener('ended', () => {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                progressBar.style.width = '0%';
+                currentTimeEl.textContent = '0:00';
+            });
+            
+            progressContainer.addEventListener('click', setProgress);
+            volumeSlider.addEventListener('input', updateVolume);
+            volumeBtn.addEventListener('click', toggleMute);
+        }
+
+        // Open transcript in new tab
+        function openTranscript(transcriptUrl) {
+            window.open(transcriptUrl, '_blank');
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFilters();
+        });
+    </script>
+</body>
+</html>

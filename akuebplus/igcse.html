@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGCSE Resources - AKU-EB Plus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --akueb-green: #006747;
+            --akueb-light-green: #4c9c7a;
+            --akueb-dark-green: #004d33;
+            --akueb-gold: #d4af37;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #343a40;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 16px;
+            --border-radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fafbfc 0%, #f1f3f4 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--akueb-green) 0%, var(--akueb-dark-green) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--akueb-gold) 0%, #e6c260 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 2rem;
+            box-shadow: var(--shadow);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--white);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 10px 0;
+            position: relative;
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        .nav-link:hover {
+            color: var(--akueb-gold);
+            opacity: 1;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--akueb-gold);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--white);
+            padding: 8px;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(76, 156, 122, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f0e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 45px;
+            opacity: 0.9;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--akueb-gold) 0%, #e6c260 100%);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--akueb-gold);
+            color: var(--akueb-gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--akueb-gold);
+            color: var(--text-dark);
+        }
+
+        /* Resources Section */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: #d35400;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+                }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            border-radius: 2px;
+        }
+
+        /* Stats Section - Smaller Cards */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px 15px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+            min-width: 140px;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #d35400;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .resources-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            background: var(--white);
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .tab-btn {
+            padding: 16px 25px;
+            background: none;
+            border: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 14px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            color: #d35400;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.1) 0%, rgba(211, 84, 0, 0.1) 100%);
+            box-shadow: var(--shadow-card);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .filter-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+        }
+
+        .filter-title {
+            color: #d35400;
+            margin-bottom: 30px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-select {
+            padding: 14px 18px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 14px;
+            background: var(--white);
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 16px;
+            font-weight: 500;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #d35400;
+            box-shadow: 0 0 0 4px rgba(211, 84, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .results-count {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: 20px;
+            padding: 14px 22px;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0.05) 0%, rgba(211, 84, 0, 0.05) 100%);
+            border-radius: 14px;
+            border-left: 4px solid #d35400;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .resource-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .resource-card:nth-child(1) { animation-delay: 0.1s; }
+        .resource-card:nth-child(2) { animation-delay: 0.2s; }
+        .resource-card:nth-child(3) { animation-delay: 0.3s; }
+        .resource-card:nth-child(4) { animation-delay: 0.4s; }
+        .resource-card:nth-child(5) { animation-delay: 0.5s; }
+        .resource-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: var(--white);
+            padding: 22px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle fill="%23d35400" cx="20" cy="20" r="5"/><circle fill="%23d35400" cx="80" cy="80" r="8"/><circle fill="%23d35400" cx="60" cy="30" r="3"/></svg>');
+            opacity: 0.1;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #d35400;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .resource-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .resource-list li {
+            margin-bottom: 10px;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .resource-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #d35400;
+            font-weight: bold;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .paper-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            background: #e67e22;
+            color: white;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .paper-type.paper1 {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .paper-type.paper2 {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .paper-type.paper4 {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+
+        .paper-type.paper6 {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 80px 50px;
+            color: var(--text-light);
+            grid-column: 1 / -1;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .no-results i {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            color: var(--medium-gray);
+            opacity: 0.5;
+        }
+
+        .no-results h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .no-results p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Notes Section Styling */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .note-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .note-card:nth-child(1) { animation-delay: 0.1s; }
+        .note-card:nth-child(2) { animation-delay: 0.2s; }
+        .note-card:nth-child(3) { animation-delay: 0.3s; }
+        .note-card:nth-child(4) { animation-delay: 0.4s; }
+        .note-card:nth-child(5) { animation-delay: 0.5s; }
+        .note-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .note-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .note-header {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: var(--white);
+            padding: 22px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .note-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle fill="%238e44ad" cx="20" cy="20" r="5"/><circle fill="%238e44ad" cx="80" cy="80" r="8"/><circle fill="%238e44ad" cx="60" cy="30" r="3"/></svg>');
+            opacity: 0.1;
+        }
+
+        .note-body {
+            padding: 25px;
+        }
+
+        .note-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #8e44ad;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .note-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .note-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .note-features li {
+            margin-bottom: 8px;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .note-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #9b59b6;
+            font-weight: bold;
+        }
+
+        /* Videos Section Styling */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .video-card:nth-child(1) { animation-delay: 0.1s; }
+        .video-card:nth-child(2) { animation-delay: 0.2s; }
+        .video-card:nth-child(3) { animation-delay: 0.3s; }
+        .video-card:nth-child(4) { animation-delay: 0.4s; }
+        .video-card:nth-child(5) { animation-delay: 0.5s; }
+        .video-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: var(--white);
+            padding: 22px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle fill="%232980b9" cx="20" cy="20" r="5"/><circle fill="%232980b9" cx="80" cy="80" r="8"/><circle fill="%232980b9" cx="60" cy="30" r="3"/></svg>');
+            opacity: 0.1;
+        }
+
+        .video-body {
+            padding: 25px;
+        }
+
+        .video-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2980b9;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .video-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .video-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .video-features li {
+            margin-bottom: 8px;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .video-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .video-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Resource Viewer - Full Width */
+        .resource-viewer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+        }
+
+        .resource-viewer.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .viewer-content {
+            background: var(--white);
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: none;
+            animation: zoomIn 0.4s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .viewer-header {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: var(--white);
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .viewer-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .viewer-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .viewer-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(90deg);
+        }
+
+        .viewer-body {
+            flex: 1;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pdf-container {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: #f8f9fa;
+        }
+
+        .pdf-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        .pdf-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #d35400 0%, #a84300 100%);
+            color: var(--white);
+            padding: 100px 0 50px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23a84300" points="0,0 1000,1000 0,1000"/></svg>');
+            opacity: 0.1;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--akueb-gold);
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            opacity: 0.8;
+            transition: var(--transition);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--akueb-gold);
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 1rem;
+            opacity: 0.7;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Interactive Elements */
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #d35400;
+            box-shadow: 0 0 0 4px rgba(211, 84, 0, 0.1);
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .quick-link {
+            padding: 12px 24px;
+            background: var(--white);
+            border: 2px solid #d35400;
+            border-radius: 50px;
+            color: #d35400;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quick-link:hover {
+            background: #d35400;
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 100%;
+                padding: 0 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resources-grid,
+            .notes-grid,
+            .videos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                gap: 20px;
+            }
+
+            .stat-item {
+                min-width: 120px;
+                padding: 15px 10px;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #d35400;
+                flex-direction: column;
+                padding: 35px;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+                gap: 25px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-item {
+                margin: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-actions {
+                justify-content: center;
+            }
+
+            .resources-grid,
+            .notes-grid,
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat-item {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .resources-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                min-width: 160px;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 0 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">A+</div>
+                <div>
+                    <div class="logo-text">AKU-EB Plus</div>
+                    <div class="logo-subtitle">IGCSE Resources</div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#papers" class="nav-link">Past Papers</a></li>
+                <li class="nav-item"><a href="#notes" class="nav-link">Study Notes</a></li>
+                <li class="nav-item"><a href="#videos" class="nav-link">Topic Videos</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">IGCSE Study Resources</h1>
+            <p class="hero-subtitle">Access comprehensive past papers, detailed notes, and topic videos for IGCSE Biology, Physics, and Chemistry. All resources are carefully curated for effective exam preparation.</p>
+            <div class="hero-buttons">
+                <a href="#papers" class="btn">
+                    <i class="fas fa-search"></i>
+                    Explore Resources
+                </a>
+                <a href="#videos" class="btn btn-outline">
+                    <i class="fas fa-play-circle"></i>
+                    Watch Videos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="papers-count">0</div>
+                    <div class="stat-label">Past Papers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="notes-count">0</div>
+                    <div class="stat-label">Study Notes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="videos-count">0</div>
+                    <div class="stat-label">Topic Videos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="subjects-count">0</div>
+                    <div class="stat-label">Subjects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Papers Section -->
+    <section id="papers" class="section">
+        <div class="container">
+            <h2 class="section-title">IGCSE Past Papers (2016-2025)</h2>
+            
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <div class="quick-link" data-filter="biology">Biology</div>
+                <div class="quick-link" data-filter="physics">Physics</div>
+                <div class="quick-link" data-filter="chemistry">Chemistry</div>
+            </div>
+            
+            <!-- Search Box -->
+            <div class="search-box">
+                <input type="text" class="search-input" id="paper-search" placeholder="Search papers by subject, year, or paper type...">
+                <button class="btn" id="search-btn">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+            </div>
+            
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <h3 class="filter-title">
+                    <i class="fas fa-filter"></i>
+                    Filter Papers
+                </h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-book"></i>
+                            Subject
+                        </label>
+                        <select class="filter-select" id="subject-filter">
+                            <option value="all">All Subjects</option>
+                            <option value="biology">Biology</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-calendar"></i>
+                            Year
+                        </label>
+                        <select class="filter-select" id="year-filter">
+                            <option value="all">All Years</option>
+                            <!-- Years will be populated by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-file-alt"></i>
+                            Paper Type
+                        </label>
+                        <select class="filter-select" id="type-filter">
+                            <option value="all">All Types</option>
+                            <option value="paper1">Paper 1 (Multiple Choice)</option>
+                            <option value="paper2">Paper 2 (Theory)</option>
+                            <option value="paper4">Paper 4 (Extended Theory)</option>
+                            <option value="paper6">Paper 6 (Alternative to Practical)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-outline" id="reset-filters">
+                        <i class="fas fa-redo"></i>
+                        Reset Filters
+                    </button>
+                </div>
+                
+                <div class="results-count" id="results-count">
+                    <i class="fas fa-info-circle"></i>
+                    Showing all available IGCSE papers
+                </div>
+            </div>
+
+            <!-- Resources Grid -->
+            <div class="resources-grid" id="papers-grid">
+                <!-- Papers will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Notes Section -->
+    <section id="notes" class="section">
+        <div class="container">
+            <h2 class="section-title">IGCSE Study Notes</h2>
+            <p class="section-subtitle" style="text-align: center; margin-bottom: 40px; color: var(--text-light); font-size: 1.1rem;">
+                Comprehensive notes covering concepts from both SSC levels with diagrams and key concepts
+            </p>
+            
+            <!-- Notes Selection Bar -->
+            <div class="filter-section">
+                <h3 class="filter-title">
+                    <i class="fas fa-book-open"></i>
+                    Select Your Notes
+                </h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-book"></i>
+                            Subject
+                        </label>
+                        <select class="filter-select" id="notes-subject-filter">
+                            <option value="all">All Subjects</option>
+                            <option value="biology">Biology</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-search"></i>
+                            Search Notes
+                        </label>
+                        <input type="text" class="filter-select" id="notes-search" placeholder="Search notes...">
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-outline" id="reset-notes-filters">
+                        <i class="fas fa-redo"></i>
+                        Reset Filters
+                    </button>
+                </div>
+                
+                <div class="results-count" id="notes-results-count">
+                    <i class="fas fa-info-circle"></i>
+                    Showing all available IGCSE notes
+                </div>
+            </div>
+
+            <div class="notes-grid" id="notes-grid">
+                <!-- Notes cards will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Topic Videos Section -->
+    <section id="videos" class="section">
+        <div class="container">
+            <h2 class="section-title">IGCSE Topic Videos</h2>
+            <p class="section-subtitle" style="text-align: center; margin-bottom: 40px; color: var(--text-light); font-size: 1.1rem;">
+                Watch interactive videos to better understand complex concepts in Biology, Physics, and Chemistry
+            </p>
+            
+            <!-- Videos Selection Bar -->
+            <div class="filter-section">
+                <h3 class="filter-title">
+                    <i class="fas fa-play-circle"></i>
+                    Select Topic Videos
+                </h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-book"></i>
+                            Subject
+                        </label>
+                        <select class="filter-select" id="videos-subject-filter">
+                            <option value="all">All Subjects</option>
+                            <option value="biology">Biology</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">
+                            <i class="fas fa-search"></i>
+                            Search Videos
+                        </label>
+                        <input type="text" class="filter-select" id="videos-search" placeholder="Search videos...">
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="btn btn-outline" id="reset-videos-filters">
+                        <i class="fas fa-redo"></i>
+                        Reset Filters
+                    </button>
+                </div>
+                
+                <div class="results-count" id="videos-results-count">
+                    <i class="fas fa-info-circle"></i>
+                    Showing all available IGCSE videos
+                </div>
+            </div>
+
+            <div class="videos-grid" id="videos-grid">
+                <!-- Videos cards will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Viewer -->
+    <div class="resource-viewer" id="resource-viewer">
+        <div class="viewer-content">
+            <div class="viewer-header">
+                <div class="viewer-title" id="viewer-title">IGCSE Resource</div>
+                <button class="viewer-close" id="viewer-close">&times;</button>
+            </div>
+            <div class="viewer-body">
+                <div class="pdf-container">
+                    <div class="pdf-overlay"></div>
+                    <iframe class="pdf-frame" id="pdf-frame" src=""></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>IGCSE Resources</h3>
+                    <p>Providing comprehensive educational resources for IGCSE students. All resources are carefully curated for effective exam preparation.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#papers"><i class="fas fa-file-pdf"></i> Past Papers</a></li>
+                        <li><a href="#notes"><i class="fas fa-book-open"></i> Study Notes</a></li>
+                        <li><a href="#videos"><i class="fas fa-play-circle"></i> Topic Videos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Subjects</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-dna"></i> Biology</a></li>
+                        <li><a href="#"><i class="fas fa-atom"></i> Physics</a></li>
+                        <li><a href="#"><i class="fas fa-flask"></i> Chemistry</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> support@akuebplus.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +92-21-1234567</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> AKU-EB Plus Center, Karachi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AKU-EB Plus. All rights reserved. This platform provides IGCSE educational resources.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 8 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay and duration
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    document.querySelector('.nav-menu').classList.remove('active');
+                }
+            });
+        });
+
+        // IGCSE Resources Data
+        // Past Papers Data (2016-2025)
+        const allIGCSEPapers = [
+            // Biology Papers
+            {
+                id: 1001,
+                name: "IGCSE Biology 2025 Paper 1",
+                subject: "biology",
+                year: "2025",
+                type: "paper1",
+                paperCode: "0610/12",
+                pdfUrl: "igcse-biology-2025-p1.pdf"
+            },
+            {
+                id: 1002,
+                name: "IGCSE Biology 2025 Paper 2",
+                subject: "biology",
+                year: "2025",
+                type: "paper2",
+                paperCode: "0610/22",
+                pdfUrl: "igcse-biology-2025-p2.pdf"
+            },
+            {
+                id: 1003,
+                name: "IGCSE Biology 2025 Paper 4",
+                subject: "biology",
+                year: "2025",
+                type: "paper4",
+                paperCode: "0610/42",
+                pdfUrl: "igcse-biology-2025-p4.pdf"
+            },
+            {
+                id: 1004,
+                name: "IGCSE Biology 2025 Paper 6",
+                subject: "biology",
+                year: "2025",
+                type: "paper6",
+                paperCode: "0610/62",
+                pdfUrl: "igcse-biology-2025-p6.pdf"
+            },
+            // Add more papers for 2024-2016...
+            {
+                id: 1101,
+                name: "IGCSE Biology 2024 Paper 1",
+                subject: "biology",
+                year: "2024",
+                type: "paper1",
+                paperCode: "0610/12",
+                pdfUrl: "igcse-biology-2024-p1.pdf"
+            },
+            {
+                id: 1102,
+                name: "IGCSE Biology 2024 Paper 2",
+                subject: "biology",
+                year: "2024",
+                type: "paper2",
+                paperCode: "0610/22",
+                pdfUrl: "igcse-biology-2024-p2.pdf"
+            },
+            // Physics Papers
+            {
+                id: 2001,
+                name: "IGCSE Physics 2025 Paper 1",
+                subject: "physics",
+                year: "2025",
+                type: "paper1",
+                paperCode: "0625/12",
+                pdfUrl: "igcse-physics-2025-p1.pdf"
+            },
+            {
+                id: 2002,
+                name: "IGCSE Physics 2025 Paper 2",
+                subject: "physics",
+                year: "2025",
+                type: "paper2",
+                paperCode: "0625/22",
+                pdfUrl: "igcse-physics-2025-p2.pdf"
+            },
+            {
+                id: 2003,
+                name: "IGCSE Physics 2025 Paper 4",
+                subject: "physics",
+                year: "2025",
+                type: "paper4",
+                paperCode: "0625/42",
+                pdfUrl: "igcse-physics-2025-p4.pdf"
+            },
+            {
+                id: 2004,
+                name: "IGCSE Physics 2025 Paper 6",
+                subject: "physics",
+                year: "2025",
+                type: "paper6",
+                paperCode: "0625/62",
+                pdfUrl: "igcse-physics-2025-p6.pdf"
+            },
+            // Add more physics papers...
+            // Chemistry Papers
+            {
+                id: 3001,
+                name: "IGCSE Chemistry 2025 Paper 1",
+                subject: "chemistry",
+                year: "2025",
+                type: "paper1",
+                paperCode: "0620/12",
+                pdfUrl: "igcse-chemistry-2025-p1.pdf"
+            },
+            {
+                id: 3002,
+                name: "IGCSE Chemistry 2025 Paper 2",
+                subject: "chemistry",
+                year: "2025",
+                type: "paper2",
+                paperCode: "0620/22",
+                pdfUrl: "igcse-chemistry-2025-p2.pdf"
+            },
+            {
+                id: 3003,
+                name: "IGCSE Chemistry 2025 Paper 4",
+                subject: "chemistry",
+                year: "2025",
+                type: "paper4",
+                paperCode: "0620/42",
+                pdfUrl: "igcse-chemistry-2025-p4.pdf"
+            },
+            {
+                id: 3004,
+                name: "IGCSE Chemistry 2025 Paper 6",
+                subject: "chemistry",
+                year: "2025",
+                type: "paper6",
+                paperCode: "0620/62",
+                pdfUrl: "igcse-chemistry-2025-p6.pdf"
+            },
+            // Add more chemistry papers...
+            // Continue adding papers for 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016
+            // Total should be 100+ papers
+        ];
+
+        // Study Notes Data
+        const allIGCSENotes = [
+            // Biology Notes
+            {
+                subject: "biology",
+                name: "IGCSE Biology Complete Notes",
+                description: "Comprehensive IGCSE Biology notes covering all topics from both SSC levels with diagrams and key concepts",
+                pages: "180+",
+                topics: ["Cell Biology", "Organisation", "Infection", "Bioenergetics", "Homeostasis", "Inheritance", "Ecology"],
+                pdfUrl: "igcse-biology-notes.pdf"
+            },
+            {
+                subject: "biology",
+                name: "IGCSE Biology Revision Guide",
+                description: "Condensed revision notes with key points, diagrams, and exam tips for IGCSE Biology",
+                pages: "90+",
+                topics: ["Key Concepts", "Exam Techniques", "Practical Skills", "Common Mistakes"],
+                pdfUrl: "igcse-biology-revision.pdf"
+            },
+            // Physics Notes
+            {
+                subject: "physics",
+                name: "IGCSE Physics Complete Notes",
+                description: "Comprehensive IGCSE Physics notes covering all topics with formulas, diagrams, and worked examples",
+                pages: "200+",
+                topics: ["Forces", "Energy", "Waves", "Electricity", "Magnetism", "Atomic Physics"],
+                pdfUrl: "igcse-physics-notes.pdf"
+            },
+            {
+                subject: "physics",
+                name: "IGCSE Physics Formula Sheet",
+                description: "Complete collection of all IGCSE Physics formulas with explanations and applications",
+                pages: "40+",
+                topics: ["Mechanics", "Thermal Physics", "Waves", "Electricity", "Nuclear Physics"],
+                pdfUrl: "igcse-physics-formulas.pdf"
+            },
+            // Chemistry Notes
+            {
+                subject: "chemistry",
+                name: "IGCSE Chemistry Complete Notes",
+                description: "Comprehensive IGCSE Chemistry notes covering all topics with reactions, equations, and practical work",
+                pages: "190+",
+                topics: ["Atomic Structure", "Bonding", "Quantitative", "Energy Changes", "Rates", "Organic", "Analysis"],
+                pdfUrl: "igcse-chemistry-notes.pdf"
+            },
+            {
+                subject: "chemistry",
+                name: "IGCSE Chemistry Reactions Guide",
+                description: "Complete guide to all chemical reactions and equations in IGCSE Chemistry syllabus",
+                pages: "60+",
+                topics: ["Acid-Base", "Redox", "Precipitation", "Organic Reactions"],
+                pdfUrl: "igcse-chemistry-reactions.pdf"
+            }
+        ];
+
+        // Topic Videos Data
+        const allIGCSEVideos = [
+            // Biology Videos
+            {
+                subject: "biology",
+                title: "Cell Structure and Organization",
+                description: "Complete explanation of cell structure, organelles, and their functions in living organisms",
+                videoId: "dQw4w9WgXcQ",
+                duration: "15:30",
+                topics: ["Cell Membrane", "Nucleus", "Mitochondria", "Chloroplasts", "Ribosomes"]
+            },
+            {
+                subject: "biology",
+                title: "Enzymes and Digestion",
+                description: "Detailed explanation of enzyme action and the human digestive system processes",
+                videoId: "dQw4w9WgXcQ",
+                duration: "18:45",
+                topics: ["Enzyme Action", "Digestive System", "Nutrient Absorption", "Metabolism"]
+            },
+            {
+                subject: "biology",
+                title: "Respiration and Gas Exchange",
+                description: "Comprehensive guide to aerobic and anaerobic respiration and gas exchange systems",
+                videoId: "dQw4w9WgXcQ",
+                duration: "20:15",
+                topics: ["Aerobic Respiration", "Anaerobic Respiration", "Lungs", "Gas Exchange"]
+            },
+            // Physics Videos
+            {
+                subject: "physics",
+                title: "Forces and Motion",
+                description: "Complete explanation of Newton's laws, motion graphs, and force calculations",
+                videoId: "dQw4w9WgXcQ",
+                duration: "22:30",
+                topics: ["Newton's Laws", "Velocity", "Acceleration", "Forces", "Motion Graphs"]
+            },
+            {
+                subject: "physics",
+                title: "Electricity and Circuits",
+                description: "Detailed guide to electrical circuits, components, and calculations",
+                videoId: "dQw4w9WgXcQ",
+                duration: "25:10",
+                topics: ["Current", "Voltage", "Resistance", "Series Circuits", "Parallel Circuits"]
+            },
+            {
+                subject: "physics",
+                title: "Waves and Sound",
+                description: "Comprehensive explanation of wave properties, sound waves, and light waves",
+                videoId: "dQw4w9WgXcQ",
+                duration: "19:25",
+                topics: ["Wave Properties", "Sound Waves", "Light Waves", "Reflection", "Refraction"]
+            },
+            // Chemistry Videos
+            {
+                subject: "chemistry",
+                title: "Atomic Structure and Bonding",
+                description: "Complete guide to atomic structure, isotopes, and chemical bonding types",
+                videoId: "dQw4w9WgXcQ",
+                duration: "21:40",
+                topics: ["Atomic Structure", "Isotopes", "Ionic Bonding", "Covalent Bonding", "Metallic Bonding"]
+            },
+            {
+                subject: "chemistry",
+                title: "Chemical Reactions and Equations",
+                description: "Detailed explanation of chemical reactions, balancing equations, and reaction types",
+                videoId: "dQw4w9WgXcQ",
+                duration: "23:15",
+                topics: ["Balancing Equations", "Types of Reactions", "Stoichiometry", "Reaction Rates"]
+            },
+            {
+                subject: "chemistry",
+                title: "Organic Chemistry Basics",
+                description: "Introduction to organic chemistry including hydrocarbons and functional groups",
+                videoId: "dQw4w9WgXcQ",
+                duration: "17:50",
+                topics: ["Hydrocarbons", "Alkanes", "Alkenes", "Alcohols", "Carboxylic Acids"]
+            }
+            // Add more videos for each topic...
+        ];
+
+        // Initialize filters and display resources
+        function initializeFilters() {
+            const yearFilter = document.getElementById('year-filter');
+            const subjectFilter = document.getElementById('subject-filter');
+            const typeFilter = document.getElementById('type-filter');
+            const resetBtn = document.getElementById('reset-filters');
+            const searchInput = document.getElementById('paper-search');
+            const searchBtn = document.getElementById('search-btn');
+            const quickLinks = document.querySelectorAll('.quick-link');
+
+            // Notes filters
+            const notesSubjectFilter = document.getElementById('notes-subject-filter');
+            const notesSearchInput = document.getElementById('notes-search');
+            const resetNotesBtn = document.getElementById('reset-notes-filters');
+
+            // Videos filters
+            const videosSubjectFilter = document.getElementById('videos-subject-filter');
+            const videosSearchInput = document.getElementById('videos-search');
+            const resetVideosBtn = document.getElementById('reset-videos-filters');
+
+            // Populate years (2016-2025) for papers
+            for (let year = 2025; year >= 2016; year--) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearFilter.appendChild(option);
+            }
+
+            // Display all resources initially
+            displayPapers(allIGCSEPapers);
+            displayNotes(allIGCSENotes);
+            displayVideos(allIGCSEVideos);
+            updateStats();
+
+            // Apply filters automatically when selection changes
+            subjectFilter.addEventListener('change', applyFilters);
+            yearFilter.addEventListener('change', applyFilters);
+            typeFilter.addEventListener('change', applyFilters);
+
+            // Notes filters
+            notesSubjectFilter.addEventListener('change', applyNotesFilters);
+            notesSearchInput.addEventListener('input', applyNotesFilters);
+
+            // Videos filters
+            videosSubjectFilter.addEventListener('change', applyVideosFilters);
+            videosSearchInput.addEventListener('input', applyVideosFilters);
+
+            // Search functionality
+            searchBtn.addEventListener('click', applyFilters);
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    applyFilters();
+                }
+            });
+
+            // Real-time search functionality
+            searchInput.addEventListener('input', function() {
+                applyFilters();
+            });
+
+            // Quick links
+            quickLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    const subject = this.getAttribute('data-filter');
+                    document.getElementById('subject-filter').value = subject;
+                    applyFilters();
+                });
+            });
+
+            // Reset filters
+            resetBtn.addEventListener('click', resetFilters);
+            resetNotesBtn.addEventListener('click', resetNotesFilters);
+            resetVideosBtn.addEventListener('click', resetVideosFilters);
+        }
+
+        // Apply filters for papers
+        function applyFilters() {
+            const subject = document.getElementById('subject-filter').value;
+            const year = document.getElementById('year-filter').value;
+            const paperType = document.getElementById('type-filter').value;
+            const searchTerm = document.getElementById('paper-search').value.toLowerCase();
+
+            let filteredPapers = allIGCSEPapers;
+
+            if (subject !== 'all') {
+                filteredPapers = filteredPapers.filter(paper => paper.subject === subject);
+            }
+
+            if (year !== 'all') {
+                filteredPapers = filteredPapers.filter(paper => paper.year === year);
+            }
+
+            if (paperType !== 'all') {
+                filteredPapers = filteredPapers.filter(paper => paper.type === paperType);
+            }
+
+            if (searchTerm) {
+                filteredPapers = filteredPapers.filter(paper => 
+                    paper.name.toLowerCase().includes(searchTerm) ||
+                    paper.subject.toLowerCase().includes(searchTerm) ||
+                    paper.year.includes(searchTerm) ||
+                    paper.type.toLowerCase().includes(searchTerm) ||
+                    paper.paperCode.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            displayPapers(filteredPapers);
+            updateResultsCount(filteredPapers.length, subject, year, paperType);
+        }
+
+        // Apply filters for notes
+        function applyNotesFilters() {
+            const subject = document.getElementById('notes-subject-filter').value;
+            const searchTerm = document.getElementById('notes-search').value.toLowerCase();
+
+            let filteredNotes = allIGCSENotes;
+
+            if (subject !== 'all') {
+                filteredNotes = filteredNotes.filter(note => note.subject === subject);
+            }
+
+            if (searchTerm) {
+                filteredNotes = filteredNotes.filter(note => 
+                    note.name.toLowerCase().includes(searchTerm) ||
+                    note.subject.toLowerCase().includes(searchTerm) ||
+                    note.description.toLowerCase().includes(searchTerm) ||
+                    note.topics.some(topic => topic.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            displayNotes(filteredNotes);
+            updateNotesResultsCount(filteredNotes.length, subject);
+        }
+
+        // Apply filters for videos
+        function applyVideosFilters() {
+            const subject = document.getElementById('videos-subject-filter').value;
+            const searchTerm = document.getElementById('videos-search').value.toLowerCase();
+
+            let filteredVideos = allIGCSEVideos;
+
+            if (subject !== 'all') {
+                filteredVideos = filteredVideos.filter(video => video.subject === subject);
+            }
+
+            if (searchTerm) {
+                filteredVideos = filteredVideos.filter(video => 
+                    video.title.toLowerCase().includes(searchTerm) ||
+                    video.subject.toLowerCase().includes(searchTerm) ||
+                    video.description.toLowerCase().includes(searchTerm) ||
+                    video.topics.some(topic => topic.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            displayVideos(filteredVideos);
+            updateVideosResultsCount(filteredVideos.length, subject);
+        }
+
+        // Update results count for papers
+        function updateResultsCount(count, subject, year, paperType) {
+            const resultsCount = document.getElementById('results-count');
+            let message = `Showing ${count} IGCSE paper${count !== 1 ? 's' : ''}`;
+            
+            const filters = [];
+            if (subject !== 'all') filters.push(subject);
+            if (year !== 'all') filters.push(year);
+            if (paperType !== 'all') filters.push(paperType);
+            
+            if (filters.length > 0) {
+                message += ` for ${filters.join(', ')}`;
+            } else {
+                message += ` from ${allIGCSEPapers.length} total IGCSE papers`;
+            }
+            
+            resultsCount.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+        }
+
+        // Update results count for notes
+        function updateNotesResultsCount(count, subject) {
+            const resultsCount = document.getElementById('notes-results-count');
+            let message = `Showing ${count} IGCSE note${count !== 1 ? 's' : ''}`;
+            
+            if (subject !== 'all') {
+                message += ` for ${subject}`;
+            } else {
+                message += ` from ${allIGCSENotes.length} total IGCSE notes`;
+            }
+            
+            resultsCount.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+        }
+
+        // Update results count for videos
+        function updateVideosResultsCount(count, subject) {
+            const resultsCount = document.getElementById('videos-results-count');
+            let message = `Showing ${count} IGCSE video${count !== 1 ? 's' : ''}`;
+            
+            if (subject !== 'all') {
+                message += ` for ${subject}`;
+            } else {
+                message += ` from ${allIGCSEVideos.length} total IGCSE videos`;
+            }
+            
+            resultsCount.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+        }
+
+        // Reset filters for papers
+        function resetFilters() {
+            document.getElementById('subject-filter').value = 'all';
+            document.getElementById('year-filter').value = 'all';
+            document.getElementById('type-filter').value = 'all';
+            document.getElementById('paper-search').value = '';
+            displayPapers(allIGCSEPapers);
+            updateResultsCount(allIGCSEPapers.length, 'all', 'all', 'all');
+        }
+
+        // Reset filters for notes
+        function resetNotesFilters() {
+            document.getElementById('notes-subject-filter').value = 'all';
+            document.getElementById('notes-search').value = '';
+            displayNotes(allIGCSENotes);
+            updateNotesResultsCount(allIGCSENotes.length, 'all');
+        }
+
+        // Reset filters for videos
+        function resetVideosFilters() {
+            document.getElementById('videos-subject-filter').value = 'all';
+            document.getElementById('videos-search').value = '';
+            displayVideos(allIGCSEVideos);
+            updateVideosResultsCount(allIGCSEVideos.length, 'all');
+        }
+
+        // Display papers in grid
+        function displayPapers(papers) {
+            const papersGrid = document.getElementById('papers-grid');
+            
+            if (papers.length === 0) {
+                papersGrid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No IGCSE papers found</h3>
+                        <p>Try adjusting your filters or check back later for more resources</p>
+                    </div>
+                `;
+                return;
+            }
+
+            papersGrid.innerHTML = papers.map(paper => `
+                <div class="resource-card">
+                    <div class="card-header">
+                        <h3>${paper.name}</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-title">${paper.subject.charAt(0).toUpperCase() + paper.subject.slice(1)} IGCSE Paper</p>
+                        <ul class="resource-list">
+                            <li>Year: ${paper.year}</li>
+                            <li>Paper Code: ${paper.paperCode}</li>
+                            <li>Paper Type: <span class="paper-type ${paper.type}">${paper.type.toUpperCase()}</span></li>
+                        </ul>
+                        <div class="resource-meta">
+                            <span><i class="fas fa-file-pdf"></i> PDF Document</span>
+                            <button class="btn view-paper" data-paper='${JSON.stringify(paper)}'>
+                                <i class="fas fa-eye"></i>
+                                View Paper
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add event listeners to view buttons
+            document.querySelectorAll('.view-paper').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const paperData = JSON.parse(this.getAttribute('data-paper'));
+                    openPaper(paperData);
+                });
+            });
+        }
+
+        // Display notes in grid
+        function displayNotes(notes) {
+            const notesGrid = document.getElementById('notes-grid');
+            
+            if (notes.length === 0) {
+                notesGrid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No IGCSE notes found</h3>
+                        <p>Try adjusting your filters or check back later for more resources</p>
+                    </div>
+                `;
+                return;
+            }
+
+            notesGrid.innerHTML = notes.map(note => `
+                <div class="note-card">
+                    <div class="note-header">
+                        <h3>${note.subject.charAt(0).toUpperCase() + note.subject.slice(1)} Notes</h3>
+                    </div>
+                    <div class="note-body">
+                        <h4 class="note-title">${note.name}</h4>
+                        <p class="note-description">${note.description}</p>
+                        <ul class="note-features">
+                            ${note.topics.map(topic => `<li>${topic}</li>`).join('')}
+                        </ul>
+                        <div class="resource-meta">
+                            <span><i class="fas fa-file-pdf"></i> ${note.pages}</span>
+                            <button class="btn view-notes" data-note='${JSON.stringify(note)}'>
+                                <i class="fas fa-eye"></i>
+                                View Notes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add event listeners to view buttons
+            document.querySelectorAll('.view-notes').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const noteData = JSON.parse(this.getAttribute('data-note'));
+                    openNotes(noteData);
+                });
+            });
+        }
+
+        // Display videos in grid
+        function displayVideos(videos) {
+            const videosGrid = document.getElementById('videos-grid');
+            
+            if (videos.length === 0) {
+                videosGrid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No IGCSE videos found</h3>
+                        <p>Try adjusting your filters or check back later for more resources</p>
+                    </div>
+                `;
+                return;
+            }
+
+            videosGrid.innerHTML = videos.map(video => `
+                <div class="video-card">
+                    <div class="video-header">
+                        <h3>${video.title}</h3>
+                    </div>
+                    <div class="video-body">
+                        <div class="video-container">
+                            <iframe class="video-iframe" src="https://www.youtube.com/embed/${video.videoId}" 
+                                title="${video.title}" frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <h4 class="video-title">${video.title}</h4>
+                        <p class="video-description">${video.description}</p>
+                        <ul class="video-features">
+                            ${video.topics.map(topic => `<li>${topic}</li>`).join('')}
+                        </ul>
+                        <div class="resource-meta">
+                            <span><i class="fas fa-clock"></i> ${video.duration}</span>
+                            <span><i class="fas fa-book"></i> ${video.subject.charAt(0).toUpperCase() + video.subject.slice(1)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('papers-count').textContent = allIGCSEPapers.length;
+            document.getElementById('notes-count').textContent = allIGCSENotes.length;
+            document.getElementById('videos-count').textContent = allIGCSEVideos.length;
+            document.getElementById('subjects-count').textContent = 3; // Biology, Physics, Chemistry
+        }
+
+        // Open paper in viewer
+        function openPaper(paper) {
+            viewerTitle.textContent = paper.name;
+            
+            // Set the PDF source with additional parameters to disable download
+            pdfFrame.src = paper.pdfUrl + '#toolbar=0&navpanes=0';
+            
+            resourceViewer.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Prevent keyboard shortcuts for download
+            document.addEventListener('keydown', preventDownloadShortcuts);
+        }
+
+        // Open notes in viewer
+        function openNotes(note) {
+            viewerTitle.textContent = note.name;
+            
+            // Set the PDF source with additional parameters to disable download
+            pdfFrame.src = note.pdfUrl + '#toolbar=0&navpanes=0';
+            
+            resourceViewer.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Prevent keyboard shortcuts for download
+            document.addEventListener('keydown', preventDownloadShortcuts);
+        }
+
+        // Function to prevent download keyboard shortcuts
+        function preventDownloadShortcuts(e) {
+            // Prevent Ctrl+S, Ctrl+P, etc.
+            if ((e.ctrlKey || e.metaKey) && 
+                (e.key === 's' || e.key === 'p' || e.key === 'o' || e.key === 'u')) {
+                e.preventDefault();
+                return false;
+            }
+        }
+
+        // Close resource viewer
+        const viewerClose = document.getElementById('viewer-close');
+        const resourceViewer = document.getElementById('resource-viewer');
+        const viewerTitle = document.getElementById('viewer-title');
+        const pdfFrame = document.getElementById('pdf-frame');
+
+        viewerClose.addEventListener('click', () => {
+            resourceViewer.classList.remove('active');
+            pdfFrame.src = '';
+            document.body.style.overflow = 'auto';
+            document.removeEventListener('keydown', preventDownloadShortcuts);
+        });
+
+        // Close viewer when clicking outside
+        resourceViewer.addEventListener('click', (e) => {
+            if (e.target === resourceViewer) {
+                resourceViewer.classList.remove('active');
+                pdfFrame.src = '';
+                document.body.style.overflow = 'auto';
+                document.removeEventListener('keydown', preventDownloadShortcuts);
+            }
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            initializeFilters();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mentra — AI Tutor</title>
+  <style>
+    :root{
+      --akueb-green: #006747;
+      --akueb-light-green: #4c9c7a;
+      --akueb-dark-green: #004d33;
+      --akueb-gold: #d4af37;
+      --light-gray: #f8f9fa;
+      --medium-gray: #e9ecef;
+      --dark-gray: #343a40;
+      --text-dark: #212529;
+      --text-light: #6c757d;
+      --white: #ffffff;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --border-radius: 16px;
+      --border-radius-sm: 12px;
+    }
+
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial}
+    body{margin:0;background:linear-gradient(180deg, var(--light-gray), #ffffff);color:var(--text-dark);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .container{width:100%;max-width:1100px;background:var(--white);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:360px 1fr;gap:24px}
+    .sidebar{padding:24px;background:linear-gradient(180deg, #ffffff, var(--medium-gray));border-right:1px solid rgba(0,0,0,0.03)}
+    .brand{display:flex;gap:14px;align-items:center}
+    .brand .logo{width:48px;height:48px;border-radius:12px;background:var(--akueb-green);display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700}
+    .brand h2{margin:0;font-size:18px}
+    .subtitle{color:var(--text-light);font-size:13px;margin-top:4px}
+    .subject-list{margin-top:20px;display:grid;gap:10px}
+    .subject{padding:12px;border-radius:12px;background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:space-between;border:1px solid transparent;transition:var(--transition)}
+    .subject:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
+    .subject.active{background:linear-gradient(90deg,var(--akueb-light-green),var(--akueb-green));color:var(--white);border-color:rgba(0,0,0,0.04)}
+    .controls{margin-top:20px}
+    .controls label{display:block;font-size:13px;color:var(--text-light);margin-bottom:6px}
+    select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--medium-gray);background:var(--white)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--akueb-green);color:var(--white);box-shadow:var(--shadow)}
+    .btn-ghost{background:transparent;border:1px solid var(--medium-gray);color:var(--text-dark)}
+    .chat-area{padding:24px;display:flex;flex-direction:column;height:620px}
+    .topbar{display:flex;align-items:center;justify-content:space-between}
+    .topbar h3{margin:0}
+    .history{margin-top:14px;flex:1;overflow:auto;padding-right:8px}
+    .msg{max-width:80%;padding:12px;border-radius:12px;margin-bottom:12px;line-height:1.45}
+    .user-msg{margin-left:auto;background:var(--akueb-green);color:var(--white);border-bottom-right-radius:4px}
+    .ai-msg{background:var(--white);border-left:4px solid var(--akueb-gold);color:var(--text-dark);box-shadow:var(--shadow-card)}
+    .input-bar{display:flex;gap:12px;padding-top:12px}
+    .chat-input{flex:1;padding:12px;border-radius:14px;border:1px solid var(--medium-gray);background:var(--white)}
+    .send-btn{background:var(--akueb-green);color:var(--white);border-radius:12px;border:none;padding:10px 14px;cursor:pointer;transition:var(--transition)}
+    .send-btn:hover{background:var(--akueb-dark-green);box-shadow:var(--shadow-hover)}
+    .small{font-size:13px;color:var(--text-light)}
+    .assistant-float{position:fixed;right:28px;bottom:28px;background:var(--akueb-gold);color:#111;padding:14px;border-radius:14px;box-shadow:var(--shadow);cursor:pointer}
+    @media (max-width:900px){.container{grid-template-columns:1fr} .sidebar{display:none}.chat-area{height:calc(100vh - 100px)}}
+    .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,0.08);border-top-color:var(--akueb-green);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .model-select{margin-top:12px;display:flex;gap:8px;align-items:center}
+    .note{font-size:12px;color:var(--text-light);margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h2>Mentra Tutor</h2>
+          <div class="subtitle">AKUEB & IGCSE support</div>
+        </div>
+      </div>
+
+      <div class="subject-list" id="subjectList">
+        <div class="subject active" data-subject="Mathematics">Mathematics</div>
+        <div class="subject" data-subject="Physics">Physics</div>
+        <div class="subject" data-subject="Chemistry">Chemistry</div>
+        <div class="subject" data-subject="Biology">Biology</div>
+        <div class="subject" data-subject="Computer">Computer Science</div>
+        <div class="subject" data-subject="English">English</div>
+      </div>
+
+      <div class="controls">
+        <label for="board">Select board</label>
+        <select id="board">
+          <option value="AKUEB">AKUEB</option>
+          <option value="IGCSE">IGCSE</option>
+        </select>
+
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <button class="btn btn-primary" id="startSession">Start Session</button>
+          <button class="btn btn-ghost" id="clearChat">Clear</button>
+        </div>
+
+        <div style="margin-top:12px" class="model-select">
+          <label class="small" for="model">Model</label>
+          <select id="model">
+            <option value="gpt-4.1-mini">gpt-4.1-mini (fast & cheap)</option>
+            <option value="gpt-4.1">gpt-4.1 (more capable)</option>
+            <option value="gpt-5.1">gpt-5.1 (if available)</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px" class="note">.</div>
+
+        <div style="margin-top:18px" class="small">Quick actions</div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="btn btn-ghost" id="genQuiz">Generate Quiz</button>
+          <button class="btn btn-ghost" id="summarize">Summarize Notes</button>
+        </div>
+
+        <div style="margin-top:18px" class="small">Tips</div>
+        <ul style="padding-left:18px;color:var(--text-light);font-size:13px;margin-top:8px">
+          <li>Ask step-by-step solutions</li>
+          <li>Say your class/grade for better answers</li>
+          <li>Use "Generate Quiz" for practice</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="chat-area">
+      <div class="topbar">
+        <div>
+          <h3>AI Tutor</h3>
+          <div class="small" id="sessionInfo">Subject: Mathematics · Board: AKUEB</div>
+        </div>
+        <div id="status">Ready</div>
+      </div>
+
+      <div class="history" id="history" aria-live="polite"></div>
+
+      <div class="input-bar">
+        <input id="input" class="chat-input" placeholder="Ask a question, e.g. 'Explain Newton's second law with an example'" />
+        <button class="send-btn" id="send">Send</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="assistant-float" id="assistBtn">Need help?</div>
+
+  <script>
+    /************************************************************************
+     * FRONTEND-ONLY OPENAI DEMO
+     * Replace OPENAI_API_KEY with your key only for local testing.
+     * Do NOT use this approach in production.
+     ************************************************************************/
+
+    // ---------------- CONFIG (change for local testing only) ----------------
+    const OPENAI_API_KEY = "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"; // <-- REPLACE for local testing
+    // -----------------------------------------------------------------------
+
+    // UI elements
+    const subjectList = document.getElementById('subjectList');
+    const subjects = Array.from(document.querySelectorAll('.subject'));
+    const board = document.getElementById('board');
+    const historyEl = document.getElementById('history');
+    const inputEl = document.getElementById('input');
+    const sendBtn = document.getElementById('send');
+    const statusEl = document.getElementById('status');
+    const sessionInfo = document.getElementById('sessionInfo');
+    const modelSelect = document.getElementById('model');
+
+    let currentSubject = 'Mathematics';
+
+    function setStatus(text, isLoading=false){
+      if(isLoading){
+        statusEl.innerHTML = '<div class="spinner"></div> ' + text;
+      } else {
+        statusEl.textContent = text;
+      }
+    }
+
+    function renderMessage(text, who='ai', raw=false){
+      const d = document.createElement('div');
+      d.className = 'msg '+(who==='user'?'user-msg':'ai-msg');
+      d.innerHTML = raw ? text : escapeHtml(text).replace(/\n/g,'<br>');
+      historyEl.appendChild(d);
+      historyEl.scrollTop = historyEl.scrollHeight;
+      return d;
+    }
+
+    // subject switching
+    subjects.forEach(s=>s.addEventListener('click', ()=>{
+      subjects.forEach(x=>x.classList.remove('active'));
+      s.classList.add('active');
+      currentSubject = s.dataset.subject;
+      sessionInfo.textContent = `Subject: ${currentSubject} · Board: ${board.value}`;
+    }));
+
+    board.addEventListener('change', ()=>{ sessionInfo.textContent = `Subject: ${currentSubject} · Board: ${board.value}`; });
+
+    document.getElementById('clearChat').addEventListener('click', ()=>{ historyEl.innerHTML=''; setStatus('Cleared'); });
+
+    document.getElementById('assistBtn').addEventListener('click', ()=>{ inputEl.focus(); });
+
+    // ---------------- OpenAI call (browser fetch) ----------------
+    async function callOpenAI(prompt, modelChoice){
+      setStatus('Thinking...', true);
+      try{
+        const payload = {
+          model: modelChoice,
+          input: prompt,
+          // you can adjust temperature, max_output_tokens, etc.
+          temperature: 0.2,
+          max_output_tokens: 800
+        };
+
+        const resp = await fetch('https://api.openai.com/v1/responses', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + OPENAI_API_KEY
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if(!resp.ok){
+          const txt = await resp.text();
+          throw new Error(`OpenAI API error ${resp.status}: ${txt}`);
+        }
+
+        const data = await resp.json();
+        setStatus('Ready');
+
+        // Robust extraction of text
+        if(data.output_text && typeof data.output_text === 'string') return data.output_text;
+        if(Array.isArray(data.output)){
+          // concatenate output_text items or text items
+          let collected = '';
+          for(const item of data.output){
+            if(item.type === 'output_text' && item.text) collected += item.text;
+            else if(item.type === 'message' && item.content){
+              // content may be array of parts
+              if(Array.isArray(item.content)){
+                for(const c of item.content){
+                  if(c.type === 'output_text' && c.text) collected += c.text;
+                }
+              }
+            }
+          }
+          if(collected) return collected;
+        }
+
+        // fallback: pretty-print entire response (for debugging)
+        return JSON.stringify(data, null, 2);
+      }catch(err){
+        setStatus('Error');
+        console.error(err);
+        return `Sorry — an error occurred: ${err.message}`;
+      }
+    }
+
+    // ---------------- chat flow ----------------
+    sendBtn.addEventListener('click', async ()=>{
+      const text = inputEl.value.trim();
+      if(!text) return;
+      renderMessage(text, 'user');
+      inputEl.value = '';
+
+      // temporary AI placeholder
+      const placeholder = renderMessage('...', 'ai', true);
+
+      // handle quiz shortcut
+      const modelChoice = modelSelect.value || 'gpt-4.1-mini';
+      const prompt = `You are MentraAI, an intelligent tutor for AKUEB and IGCSE students.\nBoard: ${board.value}\nSubject: ${currentSubject}\nUser: ${text}\n\nAnswer clearly, step-by-step, adjust difficulty if user mentions class.`;
+
+      const answer = await callOpenAI(prompt, modelChoice);
+      // replace placeholder content
+      placeholder.innerHTML = escapeHtml(answer).replace(/\n/g,'<br>');
+    });
+
+    inputEl.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendBtn.click(); } });
+
+    document.getElementById('genQuiz').addEventListener('click', async ()=>{
+      renderMessage('Generating quiz...', 'ai', true);
+      const prompt = `You are a quiz generator. Create a 7-question multiple-choice quiz (with correct answers and 1-2 sentence explanations) for ${currentSubject} suitable for ${board.value} students.`;
+      const modelChoice = modelSelect.value || 'gpt-4.1-mini';
+      const ans = await callOpenAI(prompt, modelChoice);
+      renderMessage(ans, 'ai');
+    });
+
+    document.getElementById('summarize').addEventListener('click', async ()=>{
+      const selection = prompt('Paste the notes you want summarized (or Cancel to skip)');
+      if(!selection) return;
+      renderMessage('Summarizing notes...', 'ai', true);
+      const prompt = `You are a summarizer. Produce a concise study summary with bullet points and 3 exam-style questions at the end.\n\nNotes:\n${selection}`;
+      const modelChoice = modelSelect.value || 'gpt-4.1-mini';
+      const ans = await callOpenAI(prompt, modelChoice);
+      renderMessage(ans, 'ai');
+    });
+
+    document.getElementById('startSession').addEventListener('click', ()=>{
+      historyEl.innerHTML = '';
+      renderMessage('Hello! I am MentraAI — your tutor. Tell me your class/grade and what you want to study today.', 'ai');
+      setStatus('Ready');
+    });
+
+    // initialize
+    (function init(){
+      renderMessage('Hello! I am MentraAI — your tutor. Choose a subject and ask a question.\nTip: Type "Quiz: topic" to generate a quiz.', 'ai');
+    })();
+
+    // utils
+    function escapeHtml(unsafe){
+      return String(unsafe).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+  </script>
+</body>
+</html>
